@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-Hans">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,24 +9,25 @@
 <style>
 :root {
   color-scheme: light;
-  --paper: #EDEAE3;
-  --paper2: #E4E0D6;
-  --plate: #FDFCF9;
-  --ink: #161514;
-  --ink2: #2E2B28;
-  --muted: #68645D;
-  --rule: #D3CEC2;
-  --shopee: #C84B24;
-  --shopee-soft: #F9E6DF;
-  --lazada: #1D3B7A;
-  --lazada-soft: #E3EAF8;
-  --teal: #0F766E;
-  --teal-soft: #E2F3F0;
-  --amber: #9A5B0A;
-  --amber-soft: #FAF0DA;
-  --rose: #B43C2F;
-  --rose-soft: #FBE6E3;
-  --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --paper: #F7F6F3;
+  --paper2: #EFECE6;
+  --plate: #FFFFFF;
+  --ink: #181817;
+  --ink2: #4A4945;
+  --muted: #76746E;
+  --rule: rgba(24, 24, 23, 0.10);
+  --rule-strong: rgba(24, 24, 23, 0.18);
+  --shopee: #B55331;
+  --shopee-soft: #F8EDE8;
+  --lazada: #24478F;
+  --lazada-soft: #ECF1FA;
+  --teal: #177267;
+  --teal-soft: #E9F5F2;
+  --amber: #94590C;
+  --amber-soft: #FBF2E1;
+  --rose: #B03A2E;
+  --rose-soft: #FBEAE8;
+  --font: "PingFang SC", "Noto Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
   --mono: "JetBrains Mono", Consolas, ui-monospace, monospace;
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -34,307 +35,317 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 14px/1.6 var(--font);
+  font: 13.5px/1.6 var(--font);
   -webkit-font-smoothing: antialiased;
 }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 h1, h2, h3, h4, p { margin: 0; }
 .code { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-.wrap { max-width: 1220px; margin: 0 auto; padding: 20px 18px 64px; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 16px 20px 44px; }
 
-/* Header & Store Switcher */
+/* Compact Clean Header & Store Switcher */
 .topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  padding-bottom: 14px;
-  border-bottom: 2px solid var(--ink);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
 }
 .brand { display: flex; align-items: center; gap: 10px; }
-.brand-mark {
-  padding: 5px 10px;
-  background: var(--ink);
-  color: var(--plate);
-  font-weight: 700;
-  font-size: 12px;
-  letter-spacing: 0.5px;
+.brand-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--teal);
+  flex-shrink: 0;
 }
-.brand-title { font-weight: 700; font-size: 15px; }
+.brand-title { font-weight: 600; font-size: 14.5px; color: var(--ink); }
 .brand-sub { font-size: 12px; color: var(--muted); }
-.store-bar { display: flex; gap: 6px; flex-wrap: wrap; }
+.store-bar {
+  display: inline-flex;
+  gap: 3px;
+  padding: 3px;
+  background: var(--paper2);
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  flex-wrap: wrap;
+}
 .store-chip {
-  padding: 6px 11px;
-  border: 1px solid var(--ink);
-  background: var(--plate);
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ink2);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
 }
-.store-chip.is-active { background: var(--ink); color: var(--plate); }
+.store-chip:hover { color: var(--ink); }
+.store-chip.is-active {
+  background: var(--plate);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
 
-/* Architecture Banner */
-.hero-band {
-  margin-top: 16px;
-  background: var(--ink);
-  color: var(--plate);
-  border: 2px solid var(--ink);
-  padding: 20px 22px;
+/* Quiet Compact KPI Strip (replaces heavy black hero banner) */
+.kpi-strip {
+  margin-top: 12px;
+  background: var(--plate);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 10px 16px;
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(260px, 1fr);
-  gap: 22px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
 }
-.kicker-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+.kpi {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-right: 12px;
+  border-right: 1px solid var(--rule);
+}
+.kpi:last-child { border-right: 0; padding-right: 0; }
+.kpi span { font-size: 12px; color: var(--muted); }
+.kpi b { font-size: 17px; font-weight: 600; color: var(--ink); }
+.kpi b small { font-size: 11px; font-weight: 400; color: var(--muted); margin-left: 2px; }
+
 .tag {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 3px 8px;
+  padding: 2px 8px;
+  border-radius: 4px;
   font-size: 11px;
-  font-weight: 700;
-  border: 1px solid transparent;
+  font-weight: 500;
 }
-.tag.shopee { background: var(--shopee); color: #fff; }
-.tag.lazada { background: var(--lazada); color: #fff; }
-.tag.teal { background: var(--teal-soft); color: var(--teal); border-color: #B8DFD8; }
-.tag.amber { background: var(--amber-soft); color: var(--amber); border-color: #EBD3A3; }
-.tag.rose { background: var(--rose-soft); color: var(--rose); border-color: #EEBBB7; }
-.tag.ink { background: #2A2927; color: #EAE5DA; border-color: #45423D; }
+.tag.shopee { background: var(--shopee-soft); color: var(--shopee); }
+.tag.lazada { background: var(--lazada-soft); color: var(--lazada); }
+.tag.teal { background: var(--teal-soft); color: var(--teal); }
+.tag.amber { background: var(--amber-soft); color: var(--amber); }
+.tag.rose { background: var(--rose-soft); color: var(--rose); }
+.tag.ink { background: var(--paper2); color: var(--ink2); }
 
-.hero-band h1 { font-size: 21px; line-height: 1.35; font-weight: 700; }
-.hero-band p { margin-top: 8px; font-size: 12.5px; color: #C9C5BC; line-height: 1.65; }
-.arch-flow {
-  margin-top: 12px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  font-size: 11.5px;
-}
-.arch-step {
-  padding: 4px 9px;
-  background: #22201E;
-  border: 1px solid #3C3935;
-  color: #E5E0D5;
-}
-.kpi-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  border-left: 1px solid #35332F;
-  padding-left: 20px;
-  align-content: center;
-}
-.kpi b { display: block; font-size: 25px; line-height: 1.15; font-weight: 700; color: #fff; }
-.kpi b small { font-size: 12px; font-weight: 400; color: #A6A29A; margin-left: 3px; }
-.kpi span { font-size: 11px; color: #B4B0A8; }
-
-/* Navigation Tabs */
+/* Clean Single-Row Navigation Tabs */
 .tabs {
   position: sticky;
   top: 0;
   z-index: 20;
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  margin-top: 16px;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  margin-top: 12px;
+  padding: 4px;
   background: var(--paper2);
-  border: 2px solid var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
 }
 .tab-btn {
-  padding: 10px 10px;
+  flex: 1 1 auto;
+  padding: 7px 12px;
   border: 0;
-  border-right: 1px solid var(--ink);
-  background: var(--paper2);
-  text-align: left;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink2);
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 120ms ease, color 120ms ease;
 }
-.tab-btn:last-child { border-right: 0; }
-.tab-btn:hover { background: var(--shopee-soft); }
-.tab-btn.is-active { background: var(--ink); color: var(--plate); }
-.tab-no { font-size: 10.5px; color: var(--shopee); font-weight: 700; }
-.tab-btn.is-active .tab-no { color: #F5B5A1; }
-.tab-lbl { font-size: 12.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tab-btn:hover { color: var(--ink); }
+.tab-btn.is-active {
+  background: var(--plate);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
 
 /* Panels */
-.panel { display: none; margin-top: 16px; }
+.panel { display: none; margin-top: 12px; }
 .panel.is-active { display: block; }
 .card {
   background: var(--plate);
-  border: 2px solid var(--ink);
-  padding: 18px 20px;
-  box-shadow: 8px 8px 0 var(--paper2);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 16px 18px;
 }
-.card + .card { margin-top: 16px; }
+.card + .card { margin-top: 12px; }
 .sec-head {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
   gap: 12px;
   flex-wrap: wrap;
   padding-bottom: 12px;
   border-bottom: 1px solid var(--rule);
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
-.sec-head h2 { font-size: 17px; font-weight: 700; }
-.sec-head p { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+.sec-head h2 { font-size: 15px; font-weight: 600; }
+.sec-head p { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-height: 36px;
-  padding: 6px 13px;
-  border: 1px solid var(--ink);
+  min-height: 32px;
+  padding: 4px 12px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
   background: var(--plate);
-  font-size: 12.5px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 500;
 }
-.btn:hover { background: var(--paper2); }
-.btn.primary { background: var(--ink); color: var(--plate); }
-.btn.primary:hover { background: var(--ink2); }
-.btn.accent { background: var(--shopee); color: #fff; border-color: var(--ink); }
-.btn.accent:hover { background: #A93B19; }
-.btn.teal { background: var(--teal); color: #fff; border-color: var(--ink); }
-.btn.sm { min-height: 30px; padding: 4px 10px; font-size: 11.5px; }
+.btn:hover { background: var(--paper); }
+.btn.primary { background: var(--ink); color: var(--plate); border-color: var(--ink); }
+.btn.primary:hover { background: #2D2C29; }
+.btn.accent { background: var(--shopee); color: #fff; border-color: var(--shopee); }
+.btn.accent:hover { background: #9B4324; }
+.btn.teal { background: var(--teal); color: #fff; border-color: var(--teal); }
+.btn.sm { min-height: 28px; padding: 3px 10px; font-size: 11.5px; }
 
 /* Panel 1: Approval Queue + EverOS Memory */
-.split-2 { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 16px; align-items: start; }
-.queue-list { display: flex; flex-direction: column; gap: 10px; }
+.split-2 { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.queue-list { display: flex; flex-direction: column; gap: 8px; }
 .q-item {
-  border: 1px solid var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
   background: #fff;
-  padding: 13px 14px;
+  padding: 12px 14px;
   transition: opacity 0.2s;
 }
-.q-item.is-done { background: var(--paper); border-style: dashed; opacity: 0.85; }
+.q-item.is-done { background: var(--paper); opacity: 0.78; }
 .q-top { display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap; }
-.q-title { font-size: 14px; font-weight: 700; margin-top: 6px; }
-.q-desc { font-size: 12.5px; color: var(--ink2); margin-top: 4px; }
+.q-title { font-size: 13.5px; font-weight: 600; margin-top: 6px; }
+.q-desc { font-size: 12px; color: var(--ink2); margin-top: 3px; }
 .q-basis {
-  margin-top: 8px;
-  padding: 7px 10px;
+  margin-top: 6px;
+  padding: 5px 9px;
+  border-radius: 4px;
   background: var(--paper);
   font-size: 11.5px;
   color: var(--muted);
-  border-left: 3px solid var(--shopee);
 }
-.q-actions { margin-top: 10px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-.mem-list { display: flex; flex-direction: column; gap: 8px; max-height: 520px; overflow-y: auto; }
+.q-actions { margin-top: 8px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.mem-list { display: flex; flex-direction: column; gap: 8px; max-height: 480px; overflow-y: auto; }
 .mem-item {
   padding: 10px 12px;
   border: 1px solid var(--rule);
+  border-radius: 8px;
   background: var(--paper);
   font-size: 12px;
 }
-.mem-item b { display: block; font-size: 12px; color: var(--ink); margin-bottom: 2px; }
+.mem-item b { display: block; font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
 .mem-item small { color: var(--muted); font-family: var(--mono); font-size: 10.5px; }
 
 /* Panel 2: 1688 -> Yingdao RPA ETL */
-.etl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 12px; }
-.etl-col { border: 1px solid var(--ink); background: #fff; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
-.etl-col h3 { font-size: 14px; display: flex; justify-content: space-between; align-items: center; }
+.etl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
+.etl-col { border: 1px solid var(--rule); border-radius: 8px; background: #fff; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.etl-col h3 { font-size: 13px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
 .raw-box, .json-box {
   font-family: var(--mono);
   font-size: 11.5px;
   line-height: 1.55;
   padding: 10px;
+  border-radius: 6px;
   background: var(--paper);
   border: 1px solid var(--rule);
   white-space: pre-wrap;
   word-break: break-all;
-  max-height: 290px;
+  max-height: 270px;
   overflow-y: auto;
 }
-.json-box { background: #181817; color: #DCE8D5; border-color: var(--ink); }
-.rpa-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; font-size: 12px; }
-.rpa-steps li { padding: 7px 9px; background: var(--paper); border-left: 3px solid var(--teal); }
+.json-box { background: #1B1B1A; color: #E2ECE0; border-color: #1B1B1A; }
+.rpa-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 12px; }
+.rpa-steps li { padding: 6px 9px; border-radius: 5px; background: var(--paper); }
 
 /* Panel 3: Title & Visual Fission */
-.recipe-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
-.recipe-cell { border: 1px solid var(--ink); padding: 10px; background: var(--paper); }
-.recipe-cell label { display: block; font-size: 10.5px; color: var(--muted); font-weight: 700; }
-.recipe-cell b { display: block; font-size: 12.5px; margin-top: 4px; }
-.fission-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
-.f-card { border: 1px solid var(--ink); padding: 12px; background: #fff; }
+.recipe-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 10px 0; }
+.recipe-cell { border: 1px solid var(--rule); border-radius: 6px; padding: 9px 10px; background: var(--paper); }
+.recipe-cell label { display: block; font-size: 10.5px; color: var(--muted); }
+.recipe-cell b { display: block; font-size: 12px; font-weight: 600; margin-top: 3px; }
+.fission-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+.f-card { border: 1px solid var(--rule); border-radius: 8px; padding: 12px; background: #fff; }
 .f-card.no-fission { background: var(--paper); border-style: dashed; }
-.f-card h4 { font-size: 13.5px; margin-top: 6px; }
+.f-card h4 { font-size: 13px; font-weight: 600; margin-top: 6px; }
 .f-card p { font-size: 12px; color: var(--muted); margin-top: 4px; }
 
 /* Panel 4: Inventory Warning */
 .tbl-wrap { width: 100%; overflow-x: auto; }
 table.data-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-.data-tbl th, .data-tbl td { padding: 10px 10px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: middle; }
-.data-tbl th { font-size: 11px; color: var(--muted); border-bottom: 2px solid var(--ink); white-space: nowrap; }
+.data-tbl th, .data-tbl td { padding: 10px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: middle; }
+.data-tbl th { font-size: 11px; font-weight: 500; color: var(--muted); background: var(--paper); white-space: nowrap; }
 
 /* Panel 5: Duoke AI Customer Service */
-.chat-layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 14px; }
-.ticket-list { display: flex; flex-direction: column; gap: 8px; }
+.chat-layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 12px; }
+.ticket-list { display: flex; flex-direction: column; gap: 6px; }
 .ticket-btn {
   text-align: left;
   padding: 10px 12px;
-  border: 1px solid var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
   background: #fff;
 }
-.ticket-btn.is-active { background: var(--ink); color: var(--plate); }
-.ticket-btn small { display: block; font-size: 11px; opacity: 0.78; margin-top: 3px; }
-.chat-box { border: 1px solid var(--ink); background: #fff; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
-.bubble { padding: 11px 14px; border: 1px solid var(--rule); max-width: 88%; font-size: 13px; }
+.ticket-btn.is-active { background: var(--paper); border-color: var(--shopee); }
+.ticket-btn small { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+.chat-box { border: 1px solid var(--rule); border-radius: 8px; background: #fff; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.bubble { padding: 10px 13px; border-radius: 8px; border: 1px solid var(--rule); max-width: 88%; font-size: 12.5px; }
 .bubble.buyer { background: var(--paper); align-self: flex-start; }
-.bubble.ai { background: var(--teal-soft); border-color: #B6DFD7; align-self: flex-end; }
-.bubble.guard { background: var(--amber-soft); border-color: #E5C78B; align-self: stretch; max-width: 100%; }
+.bubble.ai { background: var(--teal-soft); border-color: rgba(23, 114, 103, 0.2); align-self: flex-end; }
+.bubble.guard { background: var(--amber-soft); border-color: rgba(148, 89, 12, 0.22); align-self: stretch; max-width: 100%; }
 
 /* Panel 6: Break-even ROAS Calculator */
-.calc-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 18px; }
-.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.field label { display: block; font-size: 11.5px; font-weight: 700; margin-bottom: 4px; }
+.calc-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 16px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.field label { display: block; font-size: 11.5px; color: var(--ink2); font-weight: 500; margin-bottom: 4px; }
 .field input, .field select {
   width: 100%;
-  min-height: 36px;
-  padding: 6px 10px;
-  border: 1px solid var(--ink);
+  min-height: 34px;
+  padding: 5px 10px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
   background: #fff;
 }
 .roas-result {
   background: var(--ink);
   color: var(--plate);
-  padding: 18px;
+  border-radius: 8px;
+  padding: 14px 16px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
 }
-.roas-stat span { font-size: 11px; color: #B4B0A8; }
-.roas-stat b { display: block; font-size: 26px; margin-top: 2px; color: #fff; }
-.platform-advice { display: grid; gap: 10px; margin-top: 12px; }
-.adv-box { border: 1px solid var(--ink); padding: 12px 14px; background: #fff; font-size: 12.5px; }
-.adv-box b { display: block; margin-bottom: 4px; font-size: 13px; }
+.roas-stat span { font-size: 11px; color: rgba(255, 255, 255, 0.65); }
+.roas-stat b { display: block; font-size: 22px; font-weight: 600; margin-top: 2px; color: #fff; }
+.platform-advice { display: grid; gap: 8px; margin-top: 10px; }
+.adv-box { border: 1px solid var(--rule); border-radius: 8px; padding: 10px 13px; background: #fff; font-size: 12px; }
+.adv-box b { display: block; margin-bottom: 3px; font-size: 12.5px; font-weight: 600; }
 
 #toast {
   position: fixed;
-  right: 18px;
-  bottom: 18px;
+  right: 16px;
+  bottom: 16px;
   background: var(--ink);
   color: var(--plate);
-  border: 2px solid var(--shopee);
-  padding: 9px 15px;
-  font-size: 12.5px;
-  font-weight: 600;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
   z-index: 99;
 }
 
 @media (max-width: 960px) {
-  .hero-band, .split-2, .etl-grid, .calc-grid, .chat-layout { grid-template-columns: 1fr; }
-  .kpi-grid { border-left: 0; border-top: 1px solid #35332F; padding: 14px 0 0; }
-  .tabs { grid-template-columns: repeat(3, 1fr); }
-  .tab-btn { border-bottom: 1px solid var(--ink); }
+  .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+  .split-2, .etl-grid, .calc-grid, .chat-layout { grid-template-columns: 1fr; }
   .recipe-grid { grid-template-columns: repeat(3, 1fr); }
   .fission-cards { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 560px) {
-  .tabs { grid-template-columns: repeat(2, 1fr); }
-  .recipe-grid, .fission-cards, .form-grid, .roas-result { grid-template-columns: 1fr; }
+  .kpi-strip, .recipe-grid, .fission-cards, .form-grid, .roas-result { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -342,54 +353,34 @@ table.data-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
 <div class="wrap">
   <header class="topbar">
     <div class="brand">
-      <span class="brand-mark code">XIAOYE FDE · ECOM AGENT</span>
+      <span class="brand-dot" aria-hidden="true"></span>
       <div>
-        <div class="brand-title">Shopee &amp; Lazada 跨境店铺半托管智能体总控台</div>
-        <div class="brand-sub">Codex + ecom-agent-skills 专用版 × EverOS 记忆库 · AI 负责算与备料，运营总监掌握花钱/退款审批权</div>
+        <div class="brand-title">Shopee &amp; Lazada 半托管智能体总控台</div>
+        <div class="brand-sub">Codex 总控 + EverOS 记忆闭环 · 花钱 / 退款 / 改价 100% 人工确认</div>
       </div>
     </div>
     <div class="store-bar" id="store-bar">
-      <button type="button" class="store-chip is-active" data-store="ALL">全部站点 (6店)</button>
-      <button type="button" class="store-chip" data-store="SHOPEE_MY">Shopee 马来站</button>
-      <button type="button" class="store-chip" data-store="LAZADA_MY">Lazada 马来站</button>
-      <button type="button" class="store-chip" data-store="SHOPEE_PH">Shopee 菲/泰站</button>
+      <button type="button" class="store-chip is-active" data-store="ALL">全部站点</button>
+      <button type="button" class="store-chip" data-store="SHOPEE_MY">Shopee 马来</button>
+      <button type="button" class="store-chip" data-store="LAZADA_MY">Lazada 马来</button>
+      <button type="button" class="store-chip" data-store="SHOPEE_PH">Shopee 菲/泰</button>
     </div>
   </header>
 
-  <section class="hero-band">
-    <div>
-      <div class="kicker-row">
-        <span class="tag shopee">SHOPEE 为主</span>
-        <span class="tag lazada">LAZADA 为主</span>
-        <span class="tag ink code">EverOS 闭环记忆沉淀</span>
-        <span class="tag amber">半自动：花钱 / 退款 / 合规 100% 人工确认</span>
-      </div>
-      <h1>消灭本地 Excel 填表与盲目烧广告：单人日管数千 SKU 的人机协同总控</h1>
-      <p>以 <span class="code">ecom-agent-skills</span> 为流程骨架，补齐店铺商品规则、人工审批网关与多站点官方投放接口；每一次上架、裂变生图、客服接待与改广告动作均回流 <span class="code">EverOS</span> 记忆库做复盘校准。</p>
-      <div class="arch-flow code">
-        <span class="arch-step">1. Firecrawl 选品抓取</span>
-        <span class="arch-step">2. 1688 → 影刀 RPA 零 Excel 上架</span>
-        <span class="arch-step">3. 主图六维反推 + 异步裂变</span>
-        <span class="arch-step">4. 库存断码联动停投</span>
-        <span class="arch-step">5. 多客 Duoke AI 客服</span>
-        <span class="arch-step">6. 保本 ROAS 广告审批</span>
-      </div>
-    </div>
-    <div class="kpi-grid">
-      <div class="kpi"><b class="code" id="kpi-pending">5<small>项</small></b><span>待总控运营审批动作</span></div>
-      <div class="kpi"><b class="code" id="kpi-mem">148<small>条</small></b><span>EverOS 已沉淀有效策略</span></div>
-      <div class="kpi"><b class="code">0<small>张 Excel</small></b><span>1688 → 影刀 JSON 直连后台</span></div>
-      <div class="kpi"><b class="code">2.38<small>ROAS</small></b><span>当前主力款平均保本线</span></div>
-    </div>
+  <section class="kpi-strip" aria-label="核心运行指标">
+    <div class="kpi"><span>待人工审批动作</span><b class="code" id="kpi-pending">5<small>项</small></b></div>
+    <div class="kpi"><span>EverOS 已沉淀规则</span><b class="code" id="kpi-mem">148<small>条</small></b></div>
+    <div class="kpi"><span>本地 Excel 中间表</span><b class="code">0<small>张</small></b></div>
+    <div class="kpi"><span>主力款平均保本线</span><b class="code">2.38<small>ROAS</small></b></div>
   </section>
 
   <nav class="tabs" role="tablist" aria-label="六大业务模块">
-    <button type="button" class="tab-btn is-active" data-tab="p-master"><span class="code tab-no">01 · MASTER</span><span class="tab-lbl">总控与人工审批</span></button>
-    <button type="button" class="tab-btn" data-tab="p-etl"><span class="code tab-no">02 · RPA ETL</span><span class="tab-lbl">选品与影刀上下架</span></button>
-    <button type="button" class="tab-btn" data-tab="p-visual"><span class="code tab-no">03 · VISUAL</span><span class="tab-lbl">标题与主图裂变</span></button>
-    <button type="button" class="tab-btn" data-tab="p-stock"><span class="code tab-no">04 · STOCK</span><span class="tab-lbl">库存预警与防烧</span></button>
-    <button type="button" class="tab-btn" data-tab="p-duoke"><span class="code tab-no">05 · DUOKE CS</span><span class="tab-lbl">多客 AI 客服接待</span></button>
-    <button type="button" class="tab-btn" data-tab="p-ads"><span class="code tab-no">06 · ADS ROAS</span><span class="tab-lbl">广告投流与保本线</span></button>
+    <button type="button" class="tab-btn is-active" data-tab="p-master">总控审批</button>
+    <button type="button" class="tab-btn" data-tab="p-etl">1688 → 影刀上架</button>
+    <button type="button" class="tab-btn" data-tab="p-visual">标题与主图裂变</button>
+    <button type="button" class="tab-btn" data-tab="p-stock">库存防烧预警</button>
+    <button type="button" class="tab-btn" data-tab="p-duoke">多客 AI 客服</button>
+    <button type="button" class="tab-btn" data-tab="p-ads">保本 ROAS 投流</button>
   </nav>
 
   <!-- 01 总控与人工审批 -->
@@ -433,7 +424,7 @@ table.data-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
             <option value="jacket">样本 2：1688 冰丝防晒连帽速干皮肤衣（泉州运动供应链）</option>
             <option value="rack">样本 3：1688 免打孔厨房水槽沥水置物架（高毛利家居）</option>
           </select>
-          <button type="button" class="btn accent" id="run-etl-btn">▶ 运行 AI 清洗并生成上架单</button>
+          <button type="button" class="btn accent" id="run-etl-btn">运行 AI 清洗</button>
         </div>
       </div>
 
