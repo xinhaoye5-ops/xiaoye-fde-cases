@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://xinhaoye5-ops.github.io/xiaoye-fde-cases/sitemap.xml
