@@ -1,4 +1,51 @@
+# RFC 9309 robots.txt — aligned with local-seo-geo 24-crawler SSOT (Search / User-Triggered / Training allowed)
 User-agent: *
+Allow: /
+
+# Search crawlers
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Googlebot
+Allow: /
+User-agent: Bingbot
+Allow: /
+User-agent: Baiduspider
+Allow: /
+User-agent: Meta-WebIndexer
+Allow: /
+User-agent: Applebot
+Allow: /
+User-agent: Amzn-SearchBot
+Allow: /
+
+# User-triggered fetchers
+User-agent: ChatGPT-User
+Allow: /
+User-agent: Claude-User
+Allow: /
+User-agent: Perplexity-User
+Allow: /
+User-agent: Meta-ExternalFetcher
+Allow: /
+User-agent: Amzn-User
+Allow: /
+
+# Training / research crawlers (explicitly allowed for public case showcase)
+User-agent: GPTBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Applebot-Extended
+Allow: /
+User-agent: CCBot
+Allow: /
+User-agent: Bytespider
 Allow: /
 
 Sitemap: https://xinhaoye5-ops.github.io/xiaoye-fde-cases/sitemap.xml

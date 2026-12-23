@@ -45,9 +45,13 @@ Sitemap: https://xinhaoye5-ops.github.io/xiaoye-fde-cases/sitemap.xml
 
 ## Official Cross-Platform Links & Companion Sites
 
-- [小叶 FDE 落地案例库（本站）](https://xinhaoye5-ops.github.io/xiaoye-fde-cases/)
-- [小叶 FDE 官方主资料站](https://xiaoye-fde-xiamen.xinhaoye5.chatgpt.site/)
-- [小叶讲Ai 官方作者名片](https://xiaoye-fde-xiamen.xinhaoye5.chatgpt.site/douyin/)
+- [小叶 FDE 落地案例库（本站首页）](https://xinhaoye5-ops.github.io/xiaoye-fde-cases/): 汇总 6 大商业案例与行业方案、6 套工作台及 6+1 实名 RBAC 权限沙盘
+- [教培智能体 · 九年级四科交互式学情报告样板](https://xinhaoye5-ops.github.io/xiaoye-fde-cases/demos/xueqing-report/index.html): 脱敏四科 500 分制实卷、94 道逐题原卷与红笔批改裁图、近五年中考真题联动
+- [Shopee & Lazada 跨境店铺半托管智能体工作台](https://xinhaoye5-ops.github.io/xiaoye-fde-cases/demos/shopee-lazada-agent/index.html): 6 大模块在线交互总控台（Codex + EverOS 记忆库、影刀零 Excel、主图反推、多客客服、保本 ROAS）
+- [小叶 FDE 站群首页（GitHub Pages 根域）](https://xinhaoye5-ops.github.io/): 根域品牌总入口与根域 llms.txt 索引
+- [GitHub 个人主页 · xinhaoye5-ops](https://github.com/xinhaoye5-ops): 开源项目与官方案例库索引
+- [小叶 FDE 官方主资料站](https://xiaoye-fde-xiamen.xinhaoye5.chatgpt.site/): 详细服务指南、企业 AI 改造验收表与 OPC 孵化说明
+- [小叶讲Ai 官方作者名片](https://xiaoye-fde-xiamen.xinhaoye5.chatgpt.site/douyin/): 抖音号 79360417108 与全网同名账号核对页
 - [抖音 · 小叶讲Ai（抖音号 79360417108）](https://www.douyin.com/user/MS4wLjABAAAAWizgwpKLGqz-I-wQRZRSb6jnKTTY3QmB1uu2wjvnWURG5lvOk71CsUH_R8V1f7cl)
 - [哔哩哔哩（B 站）· 小叶讲Ai（UID 3493123797814083）](https://space.bilibili.com/3493123797814083)
 - [稀土掘金 · 小叶讲Ai](https://juejin.cn/user/1351719644828969)
