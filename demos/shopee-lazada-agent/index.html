@@ -1,0 +1,1066 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopee &amp; Lazada 跨境店铺半托管智能体工作台 · 交互样板</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #EDEAE3;
+  --paper2: #E4E0D6;
+  --plate: #FDFCF9;
+  --ink: #161514;
+  --ink2: #2E2B28;
+  --muted: #68645D;
+  --rule: #D3CEC2;
+  --shopee: #C84B24;
+  --shopee-soft: #F9E6DF;
+  --lazada: #1D3B7A;
+  --lazada-soft: #E3EAF8;
+  --teal: #0F766E;
+  --teal-soft: #E2F3F0;
+  --amber: #9A5B0A;
+  --amber-soft: #FAF0DA;
+  --rose: #B43C2F;
+  --rose-soft: #FBE6E3;
+  --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mono: "JetBrains Mono", Consolas, ui-monospace, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 14px/1.6 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+h1, h2, h3, h4, p { margin: 0; }
+.code { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.wrap { max-width: 1220px; margin: 0 auto; padding: 20px 18px 64px; }
+
+/* Header & Store Switcher */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--ink);
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-mark {
+  padding: 5px 10px;
+  background: var(--ink);
+  color: var(--plate);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+.brand-title { font-weight: 700; font-size: 15px; }
+.brand-sub { font-size: 12px; color: var(--muted); }
+.store-bar { display: flex; gap: 6px; flex-wrap: wrap; }
+.store-chip {
+  padding: 6px 11px;
+  border: 1px solid var(--ink);
+  background: var(--plate);
+  font-size: 12px;
+  font-weight: 600;
+}
+.store-chip.is-active { background: var(--ink); color: var(--plate); }
+
+/* Architecture Banner */
+.hero-band {
+  margin-top: 16px;
+  background: var(--ink);
+  color: var(--plate);
+  border: 2px solid var(--ink);
+  padding: 20px 22px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(260px, 1fr);
+  gap: 22px;
+}
+.kicker-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+.tag.shopee { background: var(--shopee); color: #fff; }
+.tag.lazada { background: var(--lazada); color: #fff; }
+.tag.teal { background: var(--teal-soft); color: var(--teal); border-color: #B8DFD8; }
+.tag.amber { background: var(--amber-soft); color: var(--amber); border-color: #EBD3A3; }
+.tag.rose { background: var(--rose-soft); color: var(--rose); border-color: #EEBBB7; }
+.tag.ink { background: #2A2927; color: #EAE5DA; border-color: #45423D; }
+
+.hero-band h1 { font-size: 21px; line-height: 1.35; font-weight: 700; }
+.hero-band p { margin-top: 8px; font-size: 12.5px; color: #C9C5BC; line-height: 1.65; }
+.arch-flow {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 11.5px;
+}
+.arch-step {
+  padding: 4px 9px;
+  background: #22201E;
+  border: 1px solid #3C3935;
+  color: #E5E0D5;
+}
+.kpi-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  border-left: 1px solid #35332F;
+  padding-left: 20px;
+  align-content: center;
+}
+.kpi b { display: block; font-size: 25px; line-height: 1.15; font-weight: 700; color: #fff; }
+.kpi b small { font-size: 12px; font-weight: 400; color: #A6A29A; margin-left: 3px; }
+.kpi span { font-size: 11px; color: #B4B0A8; }
+
+/* Navigation Tabs */
+.tabs {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin-top: 16px;
+  background: var(--paper2);
+  border: 2px solid var(--ink);
+}
+.tab-btn {
+  padding: 10px 10px;
+  border: 0;
+  border-right: 1px solid var(--ink);
+  background: var(--paper2);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.tab-btn:last-child { border-right: 0; }
+.tab-btn:hover { background: var(--shopee-soft); }
+.tab-btn.is-active { background: var(--ink); color: var(--plate); }
+.tab-no { font-size: 10.5px; color: var(--shopee); font-weight: 700; }
+.tab-btn.is-active .tab-no { color: #F5B5A1; }
+.tab-lbl { font-size: 12.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Panels */
+.panel { display: none; margin-top: 16px; }
+.panel.is-active { display: block; }
+.card {
+  background: var(--plate);
+  border: 2px solid var(--ink);
+  padding: 18px 20px;
+  box-shadow: 8px 8px 0 var(--paper2);
+}
+.card + .card { margin-top: 16px; }
+.sec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 14px;
+}
+.sec-head h2 { font-size: 17px; font-weight: 700; }
+.sec-head p { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 13px;
+  border: 1px solid var(--ink);
+  background: var(--plate);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.btn:hover { background: var(--paper2); }
+.btn.primary { background: var(--ink); color: var(--plate); }
+.btn.primary:hover { background: var(--ink2); }
+.btn.accent { background: var(--shopee); color: #fff; border-color: var(--ink); }
+.btn.accent:hover { background: #A93B19; }
+.btn.teal { background: var(--teal); color: #fff; border-color: var(--ink); }
+.btn.sm { min-height: 30px; padding: 4px 10px; font-size: 11.5px; }
+
+/* Panel 1: Approval Queue + EverOS Memory */
+.split-2 { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.queue-list { display: flex; flex-direction: column; gap: 10px; }
+.q-item {
+  border: 1px solid var(--ink);
+  background: #fff;
+  padding: 13px 14px;
+  transition: opacity 0.2s;
+}
+.q-item.is-done { background: var(--paper); border-style: dashed; opacity: 0.85; }
+.q-top { display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap; }
+.q-title { font-size: 14px; font-weight: 700; margin-top: 6px; }
+.q-desc { font-size: 12.5px; color: var(--ink2); margin-top: 4px; }
+.q-basis {
+  margin-top: 8px;
+  padding: 7px 10px;
+  background: var(--paper);
+  font-size: 11.5px;
+  color: var(--muted);
+  border-left: 3px solid var(--shopee);
+}
+.q-actions { margin-top: 10px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.mem-list { display: flex; flex-direction: column; gap: 8px; max-height: 520px; overflow-y: auto; }
+.mem-item {
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  font-size: 12px;
+}
+.mem-item b { display: block; font-size: 12px; color: var(--ink); margin-bottom: 2px; }
+.mem-item small { color: var(--muted); font-family: var(--mono); font-size: 10.5px; }
+
+/* Panel 2: 1688 -> Yingdao RPA ETL */
+.etl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 12px; }
+.etl-col { border: 1px solid var(--ink); background: #fff; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.etl-col h3 { font-size: 14px; display: flex; justify-content: space-between; align-items: center; }
+.raw-box, .json-box {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.55;
+  padding: 10px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  white-space: pre-wrap;
+  word-break: break-all;
+  max-height: 290px;
+  overflow-y: auto;
+}
+.json-box { background: #181817; color: #DCE8D5; border-color: var(--ink); }
+.rpa-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; font-size: 12px; }
+.rpa-steps li { padding: 7px 9px; background: var(--paper); border-left: 3px solid var(--teal); }
+
+/* Panel 3: Title & Visual Fission */
+.recipe-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
+.recipe-cell { border: 1px solid var(--ink); padding: 10px; background: var(--paper); }
+.recipe-cell label { display: block; font-size: 10.5px; color: var(--muted); font-weight: 700; }
+.recipe-cell b { display: block; font-size: 12.5px; margin-top: 4px; }
+.fission-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.f-card { border: 1px solid var(--ink); padding: 12px; background: #fff; }
+.f-card.no-fission { background: var(--paper); border-style: dashed; }
+.f-card h4 { font-size: 13.5px; margin-top: 6px; }
+.f-card p { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+/* Panel 4: Inventory Warning */
+.tbl-wrap { width: 100%; overflow-x: auto; }
+table.data-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.data-tbl th, .data-tbl td { padding: 10px 10px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: middle; }
+.data-tbl th { font-size: 11px; color: var(--muted); border-bottom: 2px solid var(--ink); white-space: nowrap; }
+
+/* Panel 5: Duoke AI Customer Service */
+.chat-layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 14px; }
+.ticket-list { display: flex; flex-direction: column; gap: 8px; }
+.ticket-btn {
+  text-align: left;
+  padding: 10px 12px;
+  border: 1px solid var(--ink);
+  background: #fff;
+}
+.ticket-btn.is-active { background: var(--ink); color: var(--plate); }
+.ticket-btn small { display: block; font-size: 11px; opacity: 0.78; margin-top: 3px; }
+.chat-box { border: 1px solid var(--ink); background: #fff; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.bubble { padding: 11px 14px; border: 1px solid var(--rule); max-width: 88%; font-size: 13px; }
+.bubble.buyer { background: var(--paper); align-self: flex-start; }
+.bubble.ai { background: var(--teal-soft); border-color: #B6DFD7; align-self: flex-end; }
+.bubble.guard { background: var(--amber-soft); border-color: #E5C78B; align-self: stretch; max-width: 100%; }
+
+/* Panel 6: Break-even ROAS Calculator */
+.calc-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 18px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field label { display: block; font-size: 11.5px; font-weight: 700; margin-bottom: 4px; }
+.field input, .field select {
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid var(--ink);
+  background: #fff;
+}
+.roas-result {
+  background: var(--ink);
+  color: var(--plate);
+  padding: 18px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.roas-stat span { font-size: 11px; color: #B4B0A8; }
+.roas-stat b { display: block; font-size: 26px; margin-top: 2px; color: #fff; }
+.platform-advice { display: grid; gap: 10px; margin-top: 12px; }
+.adv-box { border: 1px solid var(--ink); padding: 12px 14px; background: #fff; font-size: 12.5px; }
+.adv-box b { display: block; margin-bottom: 4px; font-size: 13px; }
+
+#toast {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  background: var(--ink);
+  color: var(--plate);
+  border: 2px solid var(--shopee);
+  padding: 9px 15px;
+  font-size: 12.5px;
+  font-weight: 600;
+  z-index: 99;
+}
+
+@media (max-width: 960px) {
+  .hero-band, .split-2, .etl-grid, .calc-grid, .chat-layout { grid-template-columns: 1fr; }
+  .kpi-grid { border-left: 0; border-top: 1px solid #35332F; padding: 14px 0 0; }
+  .tabs { grid-template-columns: repeat(3, 1fr); }
+  .tab-btn { border-bottom: 1px solid var(--ink); }
+  .recipe-grid { grid-template-columns: repeat(3, 1fr); }
+  .fission-cards { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .tabs { grid-template-columns: repeat(2, 1fr); }
+  .recipe-grid, .fission-cards, .form-grid, .roas-result { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark code">XIAOYE FDE · ECOM AGENT</span>
+      <div>
+        <div class="brand-title">Shopee &amp; Lazada 跨境店铺半托管智能体总控台</div>
+        <div class="brand-sub">Codex + ecom-agent-skills 专用版 × EverOS 记忆库 · AI 负责算与备料，运营总监掌握花钱/退款审批权</div>
+      </div>
+    </div>
+    <div class="store-bar" id="store-bar">
+      <button type="button" class="store-chip is-active" data-store="ALL">全部站点 (6店)</button>
+      <button type="button" class="store-chip" data-store="SHOPEE_MY">Shopee 马来站</button>
+      <button type="button" class="store-chip" data-store="LAZADA_MY">Lazada 马来站</button>
+      <button type="button" class="store-chip" data-store="SHOPEE_PH">Shopee 菲/泰站</button>
+    </div>
+  </header>
+
+  <section class="hero-band">
+    <div>
+      <div class="kicker-row">
+        <span class="tag shopee">SHOPEE 为主</span>
+        <span class="tag lazada">LAZADA 为主</span>
+        <span class="tag ink code">EverOS 闭环记忆沉淀</span>
+        <span class="tag amber">半自动：花钱 / 退款 / 合规 100% 人工确认</span>
+      </div>
+      <h1>消灭本地 Excel 填表与盲目烧广告：单人日管数千 SKU 的人机协同总控</h1>
+      <p>以 <span class="code">ecom-agent-skills</span> 为流程骨架，补齐店铺商品规则、人工审批网关与多站点官方投放接口；每一次上架、裂变生图、客服接待与改广告动作均回流 <span class="code">EverOS</span> 记忆库做复盘校准。</p>
+      <div class="arch-flow code">
+        <span class="arch-step">1. Firecrawl 选品抓取</span>
+        <span class="arch-step">2. 1688 → 影刀 RPA 零 Excel 上架</span>
+        <span class="arch-step">3. 主图六维反推 + 异步裂变</span>
+        <span class="arch-step">4. 库存断码联动停投</span>
+        <span class="arch-step">5. 多客 Duoke AI 客服</span>
+        <span class="arch-step">6. 保本 ROAS 广告审批</span>
+      </div>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi"><b class="code" id="kpi-pending">5<small>项</small></b><span>待总控运营审批动作</span></div>
+      <div class="kpi"><b class="code" id="kpi-mem">148<small>条</small></b><span>EverOS 已沉淀有效策略</span></div>
+      <div class="kpi"><b class="code">0<small>张 Excel</small></b><span>1688 → 影刀 JSON 直连后台</span></div>
+      <div class="kpi"><b class="code">2.38<small>ROAS</small></b><span>当前主力款平均保本线</span></div>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="六大业务模块">
+    <button type="button" class="tab-btn is-active" data-tab="p-master"><span class="code tab-no">01 · MASTER</span><span class="tab-lbl">总控与人工审批</span></button>
+    <button type="button" class="tab-btn" data-tab="p-etl"><span class="code tab-no">02 · RPA ETL</span><span class="tab-lbl">选品与影刀上下架</span></button>
+    <button type="button" class="tab-btn" data-tab="p-visual"><span class="code tab-no">03 · VISUAL</span><span class="tab-lbl">标题与主图裂变</span></button>
+    <button type="button" class="tab-btn" data-tab="p-stock"><span class="code tab-no">04 · STOCK</span><span class="tab-lbl">库存预警与防烧</span></button>
+    <button type="button" class="tab-btn" data-tab="p-duoke"><span class="code tab-no">05 · DUOKE CS</span><span class="tab-lbl">多客 AI 客服接待</span></button>
+    <button type="button" class="tab-btn" data-tab="p-ads"><span class="code tab-no">06 · ADS ROAS</span><span class="tab-lbl">广告投流与保本线</span></button>
+  </nav>
+
+  <!-- 01 总控与人工审批 -->
+  <section id="p-master" class="panel is-active">
+    <div class="split-2">
+      <div class="card">
+        <div class="sec-head">
+          <div>
+            <h2>半托管人工审批队列（涉及资金 / 改价 / 退款 / 批量铺货必审）</h2>
+            <p>AI 总控已完成数据拉取与保本 ROAS 演算，点击「批准执行」将下发影刀 RPA / 后台并同步写入右侧 EverOS 记忆库。</p>
+          </div>
+          <button type="button" class="btn sm" id="reset-queue-btn">重置演示队列</button>
+        </div>
+        <div class="queue-list" id="approval-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="sec-head">
+          <div>
+            <h2>EverOS 长期记忆沉淀日志</h2>
+            <p>每一次人工批准或驳回都会沉淀为店铺专属规则，供下一轮 Codex 总控推理调用。</p>
+          </div>
+          <span class="tag teal code">EverMind-AI/EverOS</span>
+        </div>
+        <div class="mem-list" id="memory-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 选品与 1688 -> 影刀 RPA ETL -->
+  <section id="p-etl" class="panel">
+    <div class="card">
+      <div class="sec-head">
+        <div>
+          <h2>Firecrawl 同行选品 + 影刀 RPA 6.0「零本地 Excel」三步铺货流水线</h2>
+          <p>切换下方 1688 源头商品样本并点击「运行 ETL 清洗」，实时体验 Extract（抓脏数据）→ Transform（千问/ChatGPT 清洗 SEO JSON）→ Load（影刀自动填后台）。</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <select id="etl-sample-select" style="padding:6px 10px;border:1px solid var(--ink);background:#fff;">
+            <option value="fan">样本 1：1688 便携折叠高速手持小风扇（东南亚热销）</option>
+            <option value="jacket">样本 2：1688 冰丝防晒连帽速干皮肤衣（泉州运动供应链）</option>
+            <option value="rack">样本 3：1688 免打孔厨房水槽沥水置物架（高毛利家居）</option>
+          </select>
+          <button type="button" class="btn accent" id="run-etl-btn">▶ 运行 AI 清洗并生成上架单</button>
+        </div>
+      </div>
+
+      <div class="etl-grid">
+        <div class="etl-col">
+          <h3><span>Step 1 · Extract（提取脏数据）</span><span class="tag ink code">1688 + Firecrawl</span></h3>
+          <p style="font-size:12px;color:var(--muted);">影刀自动采集 1688 标题堆砌词、杂乱规格与同行价格带：</p>
+          <div class="raw-box" id="etl-raw"></div>
+        </div>
+        <div class="etl-col">
+          <h3><span>Step 2 · Transform（AI 清洗 JSON）</span><span class="tag shopee code">Qwen / ChatGPT API</span></h3>
+          <p style="font-size:12px;color:var(--muted);">去营销废话 → 双平台站点 SEO 标题 + 5 大卖点 + 标准 SKU 矩阵：</p>
+          <div class="json-box" id="etl-json"></div>
+        </div>
+        <div class="etl-col">
+          <h3><span>Step 3 · Load（影刀 RPA 上架）</span><span class="tag teal code">零 Excel 中间表</span></h3>
+          <p style="font-size:12px;color:var(--muted);">影刀 6.0 读取 JSON 模拟人工填入 Shopee / Lazada 卖家后台：</p>
+          <ul class="rpa-steps" id="etl-rpa"></ul>
+          <button type="button" class="btn primary sm" id="push-etl-to-approval" style="margin-top:auto;">送入 01 总控审批队列 →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 标题与主图视觉裂变 -->
+  <section id="p-visual" class="panel">
+    <div class="card">
+      <div class="sec-head">
+        <div>
+          <h2>自研提示词下拉工作台：生图 · 竞品视觉六维反推复刻 · 异步批量裂变</h2>
+          <p>告别通用 Agent 固定死板按钮；功能型产品先用 GPT / Gemini 视觉模型反推竞品主图「视觉配方」（几分钱/次），再调用异步轮询接口一次并发出数十张套图。</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <select id="vis-cat" style="padding:6px 10px;border:1px solid var(--ink);background:#fff;">
+            <option value="func">功能型产品：桌面数显快充排插（需视觉反推防跑偏）</option>
+            <option value="apparel">服饰鞋包类：女士高腰垂感阔腿裤（直接换模特/场景参数）</option>
+          </select>
+          <select id="vis-scene" style="padding:6px 10px;border:1px solid var(--ink);background:#fff;">
+            <option value="sea_commute">人群×场景预设：吉隆坡白领桌面 / 通勤极简风</option>
+            <option value="promo_red">人群×场景预设：双 12 / Payday 大促高点击车图</option>
+            <option value="home_warm">人群×场景预设：东南亚家庭暖光生活实景</option>
+          </select>
+          <button type="button" class="btn accent" id="run-vis-btn">反推配方并生成裂变批次</button>
+        </div>
+      </div>
+
+      <h3 style="font-size:13.5px;">GPT / Gemini 图片理解模型反推的「六维视觉配方」（已沉淀为团队下拉模板）</h3>
+      <div class="recipe-grid" id="vis-recipe"></div>
+
+      <div class="raw-box" id="vis-prompt-out" style="margin-top:8px;background:#fff;border-color:var(--ink);"></div>
+
+      <h3 style="font-size:13.5px;margin-top:16px;">四类电商图片差异化策略（按平台同款识别机制精准分配算力）</h3>
+      <div class="fission-cards" id="vis-fission-cards"></div>
+    </div>
+  </section>
+
+  <!-- 04 库存预警与广告防烧 -->
+  <section id="p-stock" class="panel">
+    <div class="card">
+      <div class="sec-head">
+        <div>
+          <h2>多站点库存水位预警 × 广告自动防烧联动</h2>
+          <p>实时核算「当前可用库存 ÷ 近7日日均销量 = 可售天数」；低于安全线自动联动 BigSeller / Sponsored Solutions 生成降预算或停投待审单。</p>
+        </div>
+        <span class="tag rose">杜绝断码空烧广告费</span>
+      </div>
+      <div class="tbl-wrap">
+        <table class="data-tbl">
+          <thead>
+            <tr>
+              <th>平台 / 站点</th>
+              <th>SKU 与商品名称</th>
+              <th>可用库存</th>
+              <th>日均动销</th>
+              <th>可售天数</th>
+              <th>在途 / 1688 交期</th>
+              <th>AI 联动策略（半自动）</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="stock-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 多客 Duoke AI 客服接待 -->
+  <section id="p-duoke" class="panel">
+    <div class="card">
+      <div class="sec-head">
+        <div>
+          <h2>历史对话沉淀知识库 → 嵌入「多客 Duoke」智能接待与退款风控</h2>
+          <p>提炼历史高转化客服对话与站点物流/尺码 FAQ 嵌入多客；常规询单 2 秒自动回复，命中退换货、赔付或改价立即拦截并转人工确认。</p>
+        </div>
+        <span class="tag lazada">多客 Duoke 知识库联动</span>
+      </div>
+      <div class="chat-layout">
+        <div class="ticket-list" id="cs-tickets"></div>
+        <div class="chat-box" id="cs-stage"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 广告投流与保本 ROAS 计算器 -->
+  <section id="p-ads" class="panel">
+    <div class="card">
+      <div class="sec-head">
+        <div>
+          <h2>保本 ROAS 实时精算器 × Shopee / Lazada / BigSeller 分阶投流处方</h2>
+          <p>调整下方商品售价、1688 成本、佣金费率与生命周期阶段，总控智能体自动算出保本 ROAS 并生成需人工确认的站点级调优方案。</p>
+        </div>
+        <span class="tag teal code">利润 + 库存双约束</span>
+      </div>
+
+      <div class="calc-grid">
+        <div class="form-grid">
+          <div class="field">
+            <label for="c-price">站点成交售价 (RM)</label>
+            <input id="c-price" type="number" step="0.5" value="59.0" min="5">
+          </div>
+          <div class="field">
+            <label for="c-cost">1688 拿货 + 头程打包成本 (RM)</label>
+            <input id="c-cost" type="number" step="0.5" value="22.5" min="1">
+          </div>
+          <div class="field">
+            <label for="c-fee">平台佣金 + 支付手续费 + 活动费率 (%)</label>
+            <input id="c-fee" type="number" step="0.5" value="13.5" min="0" max="60">
+          </div>
+          <div class="field">
+            <label for="c-stock">当前可售库存 (件)</label>
+            <input id="c-stock" type="number" step="1" value="320" min="0">
+          </div>
+          <div class="field" style="grid-column:1 / -1;">
+            <label for="c-stage">商品运营阶段（决定预算倾斜与目标 ROAS 安全垫）</label>
+            <select id="c-stage">
+              <option value="new">新品冷启动期（Lazada 需给满约 7 天学习期，容忍贴近保本线测款）</option>
+              <option value="stable" selected>稳定利润款（放大高转化词，目标 ROAS 需高于保本线 35%+）</option>
+              <option value="clear">尾货清仓款（加速回笼资金清库存，配合折扣券微利/保本出清）</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <div class="roas-result">
+            <div class="roas-stat"><span>单件毛利 / 毛利率</span><b class="code" id="r-margin">RM 28.54 (48.4%)</b></div>
+            <div class="roas-stat"><span>保本 ROAS 底线</span><b class="code" id="r-breakeven">2.07</b></div>
+            <div class="roas-stat"><span>建议目标 ROAS</span><b class="code" id="r-target" style="color:#8EF0D8;">2.79</b></div>
+          </div>
+          <div class="platform-advice" id="r-advice"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="toast" hidden></div>
+
+<script>
+(function () {
+  var activeStore = "ALL";
+  var memCount = 148;
+
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.hidden = true; }, 2600);
+  }
+
+  // Initial approval queue
+  var initialQueue = [
+    {
+      id: "ACT-901",
+      store: "SHOPEE_MY",
+      storeLabel: "Shopee 马来站",
+      type: "广告出价与预算",
+      risk: "涉及花钱 · 必审",
+      title: "稳定款「高速折叠手持风扇 F-12」目标 ROAS 上调至 3.1，日预算 +30% (RM 80 → RM 104)",
+      desc: "近 7 日实际 ROAS 达 3.85（保本 ROAS 为 2.12），当前库存 460 件充足，Shopee Ads Assistant 建议扩量。",
+      basis: "依据：ads.shopee.com.my 报表 + 毛利率 47.2% + EverOS 历史同款周五大促放量胜率 82%。",
+      status: "pending"
+    },
+    {
+      id: "ACT-902",
+      store: "LAZADA_MY",
+      storeLabel: "Lazada 马来站",
+      type: "Sponsored Max 学习期保护",
+      risk: "投放风控 · 必审",
+      title: "新品「冰丝防晒速干衣 UV-08」正处第 4 天学习期 —— 建议维持当前目标 ROI 不做频繁改价",
+      desc: "Lazada 官方指南建议给 Sponsored Max 约 7 天学习期再按表现调整；当前曝光爬坡正常，提前砍预算会重置模型学习。",
+      basis: "依据：sellercenter.lazada.com.my → Marketing / Sponsored Solutions 学习期第 4/7 天诊断。",
+      status: "pending"
+    },
+    {
+      id: "ACT-903",
+      store: "SHOPEE_MY",
+      storeLabel: "Shopee 马来站",
+      type: "低库存联动停投",
+      risk: "防空烧保护",
+      title: "BigSeller 筛出「无线降噪耳夹耳机 E-204」主推色库存仅剩 16 件（可售 2.1 天），建议暂停直通车并催采",
+      desc: "该计划近 3 日花费 RM 64 但主力黑色 SKU 即将断码，继续投放将导致转化率骤降并浪费广告费。",
+      basis: "依据：BigSeller Shopee Ads 低库存+低 ROAS 联合筛选器 + 1688 在途补货还需 5 天。",
+      status: "pending"
+    },
+    {
+      id: "ACT-904",
+      store: "LAZADA_MY",
+      storeLabel: "Lazada 马来站",
+      type: "多客客服退款审批",
+      risk: "涉及退款 · 必审",
+      title: "多客 Duoke 转交：买家反映「厨房双层沥水架」运输边角微瑕，申请仅退款不退货 RM 46.00",
+      desc: "AI 客服已安抚并核验开箱照片，建议改发「RM 12 补偿无门槛券 + 免退货保留使用」，预计挽回净损 RM 34。",
+      basis: "依据：多客历史售后数据库同类轻微外观瑕疵挽单率 76%，超出自动赔付权限故转运营确认。",
+      status: "pending"
+    },
+    {
+      id: "ACT-905",
+      store: "SHOPEE_PH",
+      storeLabel: "Shopee 菲/泰站",
+      type: "影刀 RPA 批量上架",
+      risk: "合规上架复核",
+      title: "1688 已清洗 12 款居家收纳新品（含 36 张异步裂变主图/SKU图），待触发影刀 6.0 无人值守写入草稿箱",
+      desc: "已完成禁售词与站点电压/尺寸单位转换，全程无本地 Excel 文件，确认后影刀自动回填卖家后台。",
+      basis: "依据：ecom-agent-skills 站点合规清单校验 100% 通过。",
+      status: "pending"
+    }
+  ];
+
+  var queue = JSON.parse(JSON.stringify(initialQueue));
+  var memories = [
+    { time: "昨日 21:40 · EverOS #148", title: "Lazada MY Sponsored Max 学习期规则固化", detail: "新建全站推广计划未满 7 天且花费未超 2 倍客单价前，禁止自动下调 ROI 目标，防止学习期重置。" },
+    { time: "昨日 16:15 · EverOS #147", title: "Shopee 马来站风扇类目主图裂变胜出配方", detail: "「冷白极简桌面 + 冰雾风速数显特写 + 英文3词大字卖点」CTR 较 1688 原图提升 +64%，已置顶至团队生图下拉菜单。" },
+    { time: "2天前 · EverOS #146", title: "BigSeller 跨店低效广告日清阈值", detail: "连续 3 天花费 > RM 25 且 0 成交，或 SKU 可售天数 < 3 天的 Shopee 计划，每日 09:30 自动汇总待审停投单。" }
+  ];
+
+  function renderMaster() {
+    var filtered = queue.filter(function (q) { return activeStore === "ALL" || q.store === activeStore; });
+    var pendingCnt = queue.filter(function (q) { return q.status === "pending"; }).length;
+    document.getElementById("kpi-pending").innerHTML = pendingCnt + "<small>项</small>";
+    document.getElementById("kpi-mem").innerHTML = memCount + "<small>条</small>";
+
+    var html = filtered.map(function (q) {
+      var stBadge = q.status === "pending"
+        ? '<span class="tag amber">' + q.risk + '</span>'
+        : (q.status === "approved"
+          ? '<span class="tag teal">✓ 已人工批准执行 · 已回流 EverOS</span>'
+          : '<span class="tag rose">✕ 已人工驳回 · 规则已记录</span>');
+      var storeCls = q.store.indexOf("LAZADA") === 0 ? "lazada" : "shopee";
+      var btns = q.status === "pending"
+        ? '<div class="q-actions">' +
+            '<button type="button" class="btn teal sm" data-approve="' + q.id + '">✓ 批准执行并沉淀记忆</button>' +
+            '<button type="button" class="btn sm" data-reject="' + q.id + '">✕ 驳回并记录原因</button>' +
+          '</div>'
+        : '';
+      return '<div class="q-item' + (q.status !== "pending" ? " is-done" : "") + '">' +
+        '<div class="q-top"><div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="tag ' + storeCls + '">' + q.storeLabel + '</span><span class="tag ink code">' + q.id + ' · ' + q.type + '</span></div>' + stBadge + '</div>' +
+        '<div class="q-title">' + q.title + '</div>' +
+        '<div class="q-desc">' + q.desc + '</div>' +
+        '<div class="q-basis">' + q.basis + '</div>' +
+        btns +
+      '</div>';
+    }).join("");
+    document.getElementById("approval-list").innerHTML = html || '<p style="color:var(--muted);font-size:13px;">当前站点暂无待审事项。</p>';
+
+    document.getElementById("memory-list").innerHTML = memories.map(function (m) {
+      return '<div class="mem-item"><small>' + m.time + '</small><b>' + m.title + '</b><span>' + m.detail + '</span></div>';
+    }).join("");
+  }
+
+  // Panel 2: ETL Samples
+  var etlSamples = {
+    fan: {
+      raw: "【1688 源头脏数据】厂家批发爆款跨境手持小风扇便携式折叠桌面涡轮高速制冷大风力USB充电学生宿舍神器一件代发！！\n材质：ABS+电子元件；电池：4000毫安；颜色：冰川白【顶配数显】/ 樱花粉【顶配数显】/ 星耀黑【无屏特价款勿拍】；起批价：¥16.8\n【Firecrawl 同行参考】Shopee MY 热销 TOP5 均价 RM 39.9–49.9，买家差评痛点集中在“续航虚标、噪音大”。",
+      json: {
+        target_platforms: ["Shopee_MY", "Lazada_MY"],
+        seo_title_en: "JISU Style High-Speed Handheld Turbo Fan 4000mAh LED Display Foldable Portable Mini Desk Cooling Fan",
+        seo_title_local: "[Ready Stock] Kipas Tangan Turbo Laju 4000mAh Paparan LED Lipat USB Rechargeable",
+        bullet_points: [
+          "100-Level Digital LED Wind & Battery Display (告别盲猜剩余电量)",
+          "True 4000mAh Long-Lasting Cell: Up to 14H Commute Cooling",
+          "Low-Noise Brushless Motor (<32dB Office & Library Quiet)",
+          "180° Foldable: Handheld, Neck Strap & Desk Stand 3-in-1",
+          "Type-C Fast Charge · Auto-Filtered Out '无屏特价勿拍' Dirty SKU"
+        ],
+        sku_matrix: [
+          { sku: "FAN-F12-WHT", spec: "Glacier White (LED)", cost_cny: 16.8, price_rm: 42.9, stock: 300 },
+          { sku: "FAN-F12-PNK", spec: "Sakura Pink (LED)", cost_cny: 16.8, price_rm: 42.9, stock: 220 }
+        ],
+        excel_used: false
+      },
+      rpa: [
+        "✓ 影刀 6.0 自动剔除 1688 违规词「神器/爆款/勿拍」及无效引流 SKU",
+        "✓ 自动换算跨境重量 (215g) 与 Shopee MY / Lazada MY 站点运费藏价",
+        "✓ 结构化 JSON 直填卖家后台类目属性，0 本地 Excel 导入导出",
+        "✓ 写入后台「待发布草稿」并生成人工价格/合规终审卡"
+      ]
+    },
+    jacket: {
+      raw: "【1688 源头脏数据】2026新款泉州源头工厂防晒衣男女同款UPF50+冰丝透气钓鱼户外皮肤风衣薄款透气外套批发代发\n尺码：M(建议90-110斤) / L(110-130斤) / XL(130-155斤) / 2XL；面料：锦纶88%+氨纶12%；拿货价：¥29.0\n【Firecrawl 同行参考】东南亚摩托通勤防晒刚需，斤重尺码必须换算为 kg/cm，否则退货率高。",
+      json: {
+        target_platforms: ["Shopee_MY", "Lazada_MY", "Shopee_PH"],
+        seo_title_en: "UPF50+ Ice Silk UV Sun Protection Hoodie Jacket Breathable Quick-Dry Outdoor Cycling Riding Coat",
+        bullet_points: [
+          "Certified UPF50+ UV Block (>98% UVA/UVB Protection for Tropical Sun)",
+          "88% Nylon + 12% Spandex Cool-Touch Ice Silk Fabric",
+          "Auto-Converted Metric Size Chart (kg & cm instead of Chinese 斤)",
+          "Hidden Zippered Pockets + Detachable Wide Brim Visor",
+          "Lightweight 180g Packable Pouch for Motorbike & Travel"
+        ],
+        sku_matrix: [
+          { sku: "UV08-GRY-M", size_metric: "M (45-55kg / 160-168cm)", cost_cny: 29.0, price_rm: 65.0 },
+          { sku: "UV08-GRY-L", size_metric: "L (55-65kg / 168-175cm)", cost_cny: 29.0, price_rm: 65.0 },
+          { sku: "UV08-GRY-XL", size_metric: "XL (65-78kg / 175-182cm)", cost_cny: 29.0, price_rm: 65.0 }
+        ],
+        excel_used: false
+      },
+      rpa: [
+        "✓ 自动将国内「斤」尺码表转换为东南亚买家熟悉的 kg / cm 对照参数",
+        "✓ 关联泉州服饰供应链实测版型库，写入多客 AI 客服尺码推荐规则",
+        "✓ 影刀 RPA 自动匹配 Shopee / Lazada 服饰必填材质属性并上传尺码表图"
+      ]
+    },
+    rack: {
+      raw: "【1688 源头脏数据】网红爆款太空铝厨房水槽沥水架抹布架免打孔水龙头置物架海绵收纳神器件代发破损包赔\n规格：枪灰色【升级加厚款】/ 雅黑【升级加厚款】；出厂价：¥11.5；箱规与抛重已抓回。",
+      json: {
+        target_platforms: ["Shopee_MY", "Lazada_MY"],
+        seo_title_en: "Space Aluminum Kitchen Sink Organizer Rack No-Drill Faucet Sponge Soap Drainer Holder Rustproof",
+        bullet_points: [
+          "100% Rustproof Space Aluminum for Humid Kitchens",
+          "No-Drill Snap & Adhesive Dual Mount (零工具 30 秒安装)",
+          "Hollow Fast-Drain Bottom Tray Keeps Sponge Dry & Odor-Free",
+          "Detachable Towel Bar + High Guardrail Anti-Drop Design",
+          "Compact Parcel Volume Optimized for Cross-Border Shipping Fee"
+        ],
+        sku_matrix: [
+          { sku: "RK03-GUN", spec: "Gunmetal Grey (Thickened)", cost_cny: 11.5, price_rm: 32.9 },
+          { sku: "RK03-BLK", spec: "Matte Black (Thickened)", cost_cny: 11.5, price_rm: 32.9 }
+        ],
+        excel_used: false
+      },
+      rpa: [
+        "✓ 自动测算跨境材积重，确认不触发超大件附加运费",
+        "✓ 剔除国内专属词「网红/破损包赔」，替换为防锈免打孔卖点",
+        "✓ 影刀 6.0 一键同步至双平台草稿箱，耗时 11 秒"
+      ]
+    }
+  };
+
+  function renderETL() {
+    var key = document.getElementById("etl-sample-select").value;
+    var s = etlSamples[key];
+    document.getElementById("etl-raw").textContent = s.raw;
+    document.getElementById("etl-json").textContent = JSON.stringify(s.json, null, 2);
+    document.getElementById("etl-rpa").innerHTML = s.rpa.map(function (x) { return "<li>" + x + "</li>"; }).join("");
+  }
+
+  // Panel 3: Visual Recipe & Fission
+  function renderVisual() {
+    var cat = document.getElementById("vis-cat").value;
+    var scene = document.getElementById("vis-scene").value;
+    var recipes = {
+      func: [
+        ["1. 镜头 LENS", "85mm 微距斜俯 30° · 突出数显与接口细节"],
+        ["2. 光影 LIGHT", "柔箱侧逆冷白主光 + 屏幕自发光清晰锐利"],
+        ["3. 构图 COMP", "右三法则主体占 62% · 左侧留白放 3 词卖点"],
+        ["4. 色彩 COLOR", "低饱和暖灰木纹桌面 + 高对比青橙快充标"],
+        ["5. 文案 COPY", "65W GaN FAST · 仅留核心功率与英国/马来插脚标"],
+        ["6. 风格 STYLE", "Anker 级跨境数码商业静物摄影质感"]
+      ],
+      apparel: [
+        ["1. 镜头 LENS", "50mm 全身微仰视角 · 拉长腿部垂坠比例"],
+        ["2. 光影 LIGHT", "热带午后自然漫射阳光 + 发丝边缘清透轮廓光"],
+        ["3. 构图 COMP", "居中行走动态抓拍 · 面料摆动体现冰丝透气"],
+        ["4. 色彩 COLOR", "奶油米白街景底色 · 100% 锁定原衣零色差"],
+        ["5. 文案 COPY", "ICE SILK UPF50+ · 右上角轻量透气徽章"],
+        ["6. 风格 STYLE", "东南亚本地通勤穿搭实拍风（去影楼假脸感）"]
+      ]
+    }[cat];
+
+    var sceneNote = {
+      sea_commute: "吉隆坡现代办公/通勤场景 × 英文简洁角标（并发裂变 16 张）",
+      promo_red: "Payday / 双促高转化车图边框 × 限时折扣利益点（并发裂变 16 张）",
+      home_warm: "东南亚居家松弛感实景 × 痛点前后对比小图（并发裂变 16 张）"
+    }[scene];
+
+    document.getElementById("vis-recipe").innerHTML = recipes.map(function (r) {
+      return '<div class="recipe-cell"><label class="code">' + r[0] + '</label><b>' + r[1] + '</b></div>';
+    }).join("");
+
+    document.getElementById("vis-prompt-out").textContent =
+      "【自研内部生图 Agent 组装指令 · 单次视觉反推成本 < ¥0.03】\n" +
+      "参考底图：[自家白底实拍原图锁定主体结构]  +  反推配方：" + recipes.map(function (x) { return x[1]; }).join("；") + "\n" +
+      "异步轮询裂变批次：" + sceneNote + " ──▶ 自动过滤畸变图后推送至审核台。";
+
+    document.getElementById("vis-fission-cards").innerHTML = [
+      '<div class="f-card"><span class="tag shopee">高频裂变 · 16张/批</span><h4>① 首图 / 主图</h4><p>决定自然搜索点击率；按不同人群、底色与首屏卖点异步批量裂变，配合测图优胜劣汰。</p></div>',
+      '<div class="f-card"><span class="tag lazada">高频裂变 · 16张/批</span><h4>② 广告车图</h4><p>针对 Shopee Ads 与 Lazada Sponsored Max 强化利益点角标与视觉冲击力，降低单次点击成本 CPC。</p></div>',
+      '<div class="f-card"><span class="tag teal">按规格批量 · 12张/批</span><h4>③ SKU 规格图</h4><p>每个颜色/套装清晰标注配件数量与马来/英标插头规格，降低买家拍错退货率。</p></div>',
+      '<div class="f-card no-fission"><span class="tag ink">只生图不裂变 · 省算力</span><h4>④ 详情页长图</h4><p>平台同款识别算法主要抓主图不抓详情页；详情图只做 1 套高转化结构化卖点图，不浪费裂变预算。</p></div>'
+    ].join("");
+  }
+
+  // Panel 4: Inventory Table
+  var stockRows = [
+    { store: "Shopee 马来站", sku: "E-204-BLK · 无线耳夹降噪耳机(黑)", stock: 16, daily: 7.5, transit: "1688 在途 200 件 (5天到)", level: "rose", advice: "紧急：可售仅 2.1 天，BigSeller 暂停该 SKU 搜索词并保留预售提示" },
+    { store: "Lazada 马来站", sku: "RK03-GUN · 太空铝水槽沥水架(枪灰)", stock: 42, daily: 8.0, transit: "待下采购单 (交期 4天)", level: "amber", advice: "预警：可售 5.2 天，广告出价下调 15% 控速防断码，生成 1688 补货单" },
+    { store: "Shopee 马来站", sku: "FAN-F12-WHT · 数显折叠手持风扇(白)", stock: 460, daily: 18.5, transit: "海外仓安全充足", level: "teal", advice: "健康：可售 24.8 天，利润充足，允许 Ads Assistant 放量冲榜" },
+    { store: "Shopee 菲/泰站", sku: "UV08-GRY-L · 冰丝防晒连帽外套(L码)", stock: 310, daily: 4.2, transit: "库存偏高 (可售 73.8 天)", level: "ink", advice: "清仓关注：换季尺码积压，建议转入「清仓款」保本 ROAS 联动优惠券加速周转" }
+  ];
+
+  function renderStock() {
+    document.getElementById("stock-tbody").innerHTML = stockRows.map(function (r, i) {
+      var days = (r.stock / r.daily).toFixed(1) + " 天";
+      return '<tr>' +
+        '<td><b>' + r.store + '</b></td>' +
+        '<td class="code">' + r.sku + '</td>' +
+        '<td class="code"><b>' + r.stock + '</b> 件</td>' +
+        '<td class="code">' + r.daily + ' /天</td>' +
+        '<td><span class="tag ' + r.level + ' code">' + days + '</span></td>' +
+        '<td>' + r.transit + '</td>' +
+        '<td>' + r.advice + '</td>' +
+        '<td><button type="button" class="btn sm" data-stock-act="' + i + '">推送总控确认</button></td>' +
+      '</tr>';
+    }).join("");
+  }
+
+  // Panel 5: Duoke Customer Service
+  var csData = [
+    {
+      id: 0,
+      shop: "Shopee MY · 多客会话 #8821",
+      title: "售前尺码与发货时效咨询（自动秒回）",
+      buyer: "Hi boss, tinggi saya 172cm berat 68kg, baju UV ni pakai size apa sesuai? Bila boleh ship ke Selangor?",
+      ai: "Hi dear! For 172cm / 68kg, **Size XL** fits comfortably with breathable room for riding (Size L if you prefer slim fit). Ready stock in our warehouse — orders before 4PM ship out today, normally 2-4 days to Selangor! 😊",
+      guard: "✓ 命中「多客金牌尺码知识库 + 马来本土物流时效库」，响应耗时 1.4 秒，无需人工介入；对话转化结果将自动回写话术评分库。"
+    },
+    {
+      id: 1,
+      shop: "Lazada MY · 多客会话 #8825",
+      title: "插头规格与保修高频问答（自动秒回）",
+      buyer: "Is this fast charger Malaysia 3-pin plug? Got warranty if cannot charge?",
+      ai: "Yes! It comes with standard **Malaysia UK 3-Pin Plug** (SIRIM-compliant voltage 100-240V), no adapter needed. Covered by our **12-Month Local Replacement Warranty** — buy with confidence!",
+      guard: "✓ 命中「站点规格合规 FAQ 库」，消除英标插头顾虑（历史数据显示该话术可将数码类询单转化率提升至 38%）。"
+    },
+    {
+      id: 2,
+      shop: "Lazada MY · 多客会话 #8829",
+      title: "售后瑕疵索赔 RM 46（触发红线转人工）",
+      buyer: "Parcel received箱子压扁了, the corner got scratch. I want full refund RM46 without return.",
+      ai: "【AI 先行安抚并锁定证据】So sorry for the courier rough handling! We have prioritized your photo for our supervisor and will send you a compensation voucher / solution within 15 mins.",
+      guard: "⚠ 触发半托管资金红线：买家诉求涉及「仅退款 RM 46.00」，AI 严禁擅自同意退款！已自动生成「RM 12 无门槛补偿券挽单方案」推送至【01 总控与人工审批】待负责人一键拍板。"
+    }
+  ];
+  var activeCs = 0;
+
+  function renderCS() {
+    document.getElementById("cs-tickets").innerHTML = csData.map(function (c, idx) {
+      return '<button type="button" class="ticket-btn' + (idx === activeCs ? ' is-active' : '') + '" data-cs="' + idx + '">' +
+        '<b>' + c.title + '</b><small class="code">' + c.shop + '</small></button>';
+    }).join("");
+    var cur = csData[activeCs];
+    document.getElementById("cs-stage").innerHTML =
+      '<div style="font-size:12px;color:var(--muted);" class="code">多客 Duoke 实时接入 · ' + cur.shop + '</div>' +
+      '<div class="bubble buyer"><b>买家消息：</b><br>' + cur.buyer + '</div>' +
+      '<div class="bubble ai"><b>多客 AI 客服回复：</b><br>' + cur.ai + '</div>' +
+      '<div class="bubble guard"><b>风控与话术沉淀状态：</b><br>' + cur.guard + '</div>';
+  }
+
+  // Panel 6: Break-Even ROAS Calculator
+  function renderCalc() {
+    var price = parseFloat(document.getElementById("c-price").value) || 0;
+    var cost = parseFloat(document.getElementById("c-cost").value) || 0;
+    var feePct = parseFloat(document.getElementById("c-fee").value) || 0;
+    var stock = parseInt(document.getElementById("c-stock").value, 10) || 0;
+    var stage = document.getElementById("c-stage").value;
+
+    var feeAmt = price * (feePct / 100);
+    var profit = price - cost - feeAmt;
+    var margin = price > 0 ? profit / price : 0;
+
+    if (profit <= 0.2 || margin <= 0.01) {
+      document.getElementById("r-margin").textContent = "亏损 / 毛利过低";
+      document.getElementById("r-breakeven").textContent = "不可投流";
+      document.getElementById("r-target").textContent = "先调售价/成本";
+      document.getElementById("r-advice").innerHTML =
+        '<div class="adv-box" style="border-color:var(--rose);background:var(--rose-soft);"><b>⚠ 毛利预警：扣除拿货头程与平台费率后无正毛利</b>请先提高站点定价或优化 1688 供应链成本，总控网关已禁止对该商品开启付费广告。</div>';
+      return;
+    }
+
+    var beRoas = 1 / margin;
+    var mult = stage === "new" ? 1.08 : (stage === "stable" ? 1.35 : 1.03);
+    var targetRoas = beRoas * mult;
+    var stockWarn = stock < 35
+      ? "⚠ 当前库存仅 " + stock + " 件偏低，建议先控预算防断码！"
+      : "库存 " + stock + " 件充足，支持按阶段预算推进。";
+
+    document.getElementById("r-margin").textContent = "RM " + profit.toFixed(2) + " (" + (margin * 100).toFixed(1) + "%)";
+    document.getElementById("r-breakeven").textContent = beRoas.toFixed(2);
+    document.getElementById("r-target").textContent = targetRoas.toFixed(2);
+
+    var stageAdvice = {
+      new: "新品测款期：目标 ROAS 设在 " + targetRoas.toFixed(2) + "（略高于保本线 " + beRoas.toFixed(2) + " 拿展现），单计划日预算封顶 RM 30–50，跑够点击后再筛词。",
+      stable: "稳定利润期：目标 ROAS 锁定 " + targetRoas.toFixed(2) + "（高于保本线 +35% 保障净利），表现达标计划每次阶梯加预算 +20%~30%，交总控确认。",
+      clear: "清仓回款期：目标 ROAS 放宽至保本线 " + targetRoas.toFixed(2) + "，配合店铺限时折扣快速出清尾货回收现金流。"
+    }[stage];
+
+    document.getElementById("r-advice").innerHTML = [
+      '<div class="adv-box"><b>① Shopee 站内投放（按站点官方入口如 ads.shopee.com.my）</b>启用 <span class="code">Ads Assistant / Ads Recommendations</span>，将目标 ROAS 锚定 <b>' + targetRoas.toFixed(2) + '</b>；' + stageAdvice + '</div>',
+      '<div class="adv-box"><b>② Lazada 站内投放（sellercenter.lazada.com.my → Marketing / Sponsored Solutions）</b>使用 <span class="code">Sponsored Max</span> 设定目标 ROI 对应 <b>' + targetRoas.toFixed(2) + '</b>；<b>严格保留官方建议的约 7 天学习期</b>，学习期内不频繁大幅砍价，满 7 天后由总控输出调优单。</div>',
+      '<div class="adv-box"><b>③ BigSeller 跨店巡检与库存护栏</b>用 BigSeller 批量筛查 Shopee 实际 ROAS &lt; <b>' + beRoas.toFixed(2) + '</b>（低于保本线）、零转化或低库存计划（注：Lazada 广告直接在官方 Sponsored Solutions 管控）。' + stockWarn + '</div>'
+    ].join("");
+  }
+
+  // Event delegation
+  document.addEventListener("click", function (e) {
+    var tabBtn = e.target.closest("[data-tab]");
+    if (tabBtn) {
+      var target = tabBtn.dataset.tab;
+      document.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.toggle("is-active", b === tabBtn); });
+      document.querySelectorAll(".panel").forEach(function (p) { p.classList.toggle("is-active", p.id === target); });
+      return;
+    }
+    var stBtn = e.target.closest("[data-store]");
+    if (stBtn) {
+      activeStore = stBtn.dataset.store;
+      document.querySelectorAll(".store-chip").forEach(function (b) { b.classList.toggle("is-active", b === stBtn); });
+      renderMaster();
+      toast("已切换总控视图：" + stBtn.textContent);
+      return;
+    }
+    var appBtn = e.target.closest("[data-approve]");
+    if (appBtn) {
+      var id = appBtn.dataset.approve;
+      var item = queue.find(function (x) { return x.id === id; });
+      if (item && item.status === "pending") {
+        item.status = "approved";
+        memCount += 1;
+        memories.unshift({
+          time: "刚刚 · EverOS #" + memCount,
+          title: "已批准 " + item.id + "（" + item.storeLabel + " · " + item.type + "）",
+          detail: item.title + " —— 已下发执行并登记后续 72 小时效果回访追踪。"
+        });
+        renderMaster();
+        toast("已批准 " + item.id + " 并写入 EverOS 记忆库 #" + memCount);
+      }
+      return;
+    }
+    var rejBtn = e.target.closest("[data-reject]");
+    if (rejBtn) {
+      var rid = rejBtn.dataset.reject;
+      var ritem = queue.find(function (x) { return x.id === rid; });
+      if (ritem && ritem.status === "pending") {
+        ritem.status = "rejected";
+        memCount += 1;
+        memories.unshift({
+          time: "刚刚 · EverOS #" + memCount,
+          title: "已驳回 " + ritem.id + "（边界约束已更新）",
+          detail: "运营人工驳回「" + ritem.type + "」建议，EverOS 已下调同类触发权重避免重复打扰。"
+        });
+        renderMaster();
+        toast("已驳回 " + ritem.id + "，反馈已沉淀至 EverOS");
+      }
+      return;
+    }
+    if (e.target.id === "reset-queue-btn") {
+      queue = JSON.parse(JSON.stringify(initialQueue));
+      renderMaster();
+      toast("已重置 5 项半托管待审队列");
+      return;
+    }
+    if (e.target.id === "run-etl-btn") {
+      renderETL();
+      toast("已完成 1688 脏数据 AI 清洗与标准 SKU JSON 生成（0 Excel）");
+      return;
+    }
+    if (e.target.id === "push-etl-to-approval") {
+      var selText = document.getElementById("etl-sample-select").selectedOptions[0].text;
+      var newId = "ACT-" + (900 + queue.length + 1);
+      queue.unshift({
+        id: newId,
+        store: "SHOPEE_MY",
+        storeLabel: "Shopee / Lazada 双站",
+        type: "影刀 ETL 新建上架单",
+        risk: "上架终审",
+        title: "刚清洗生成：" + selText + " 标准 JSON 已就绪，待批准影刀 RPA 写入后台",
+        desc: "已完成多站点 SEO 标题润色、5 大核心卖点提炼与公制单位换算，全程无本地 Excel。",
+        basis: "依据：02 模块实时 ETL 输出，请人工核对最终定价后一键放行。",
+        status: "pending"
+      });
+      renderMaster();
+      document.querySelector('[data-tab="p-master"]').click();
+      toast("已送入 01 总控审批队列（" + newId + "）");
+      return;
+    }
+    if (e.target.id === "run-vis-btn") {
+      renderVisual();
+      toast("已更新 GPT/Gemini 六维视觉反推配方与异步裂变批次");
+      return;
+    }
+    var stAct = e.target.closest("[data-stock-act]");
+    if (stAct) {
+      var row = stockRows[+stAct.dataset.stockAct];
+      toast("已将「" + row.sku + "」联动控投单同步至 01 总控台");
+      return;
+    }
+    var csBtn = e.target.closest("[data-cs]");
+    if (csBtn) {
+      activeCs = +csBtn.dataset.cs;
+      renderCS();
+    }
+  });
+
+  document.getElementById("etl-sample-select").addEventListener("change", renderETL);
+  document.getElementById("vis-cat").addEventListener("change", renderVisual);
+  document.getElementById("vis-scene").addEventListener("change", renderVisual);
+  ["c-price", "c-cost", "c-fee", "c-stock", "c-stage"].forEach(function (id) {
+    document.getElementById(id).addEventListener("input", renderCalc);
+    document.getElementById(id).addEventListener("change", renderCalc);
+  });
+
+  renderMaster();
+  renderETL();
+  renderVisual();
+  renderStock();
+  renderCS();
+  renderCalc();
+})();
+</script>
+</body>
+</html>
