@@ -340,12 +340,111 @@ table.data-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
 
 @media (max-width: 960px) {
   .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+  .kpi:nth-child(2) { border-right: 0; padding-right: 0; }
   .split-2, .etl-grid, .calc-grid, .chat-layout { grid-template-columns: 1fr; }
   .recipe-grid { grid-template-columns: repeat(3, 1fr); }
   .fission-cards { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 560px) {
+  .store-bar, .tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .store-bar::-webkit-scrollbar, .tabs::-webkit-scrollbar { display: none; }
+  .store-chip, .tab-btn { flex-shrink: 0; }
   .kpi-strip, .recipe-grid, .fission-cards, .form-grid, .roas-result { grid-template-columns: 1fr; }
+  .kpi { border-right: 0; padding-right: 0; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+  .kpi:last-child { border-bottom: 0; padding-bottom: 0; }
+}
+
+/* Animate UI Component Primitives: MotionHighlight + Spring Button/Ripple + Panel/Toast Motion */
+:root {
+  --aui-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --aui-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn {
+  position: relative;
+  overflow: hidden;
+  transform: translateZ(0);
+  transition: transform 180ms var(--aui-spring),
+              background-color 140ms ease,
+              border-color 140ms ease,
+              color 140ms ease;
+}
+.btn:hover:not(:disabled) { transform: translateY(-1px); }
+.btn:active:not(:disabled) { transform: scale(0.96); transition-duration: 85ms; }
+.aui-ripple {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  background: currentColor;
+  opacity: 0.22;
+  transform: translate(-50%, -50%) scale(0);
+  animation: aui-rip 460ms var(--aui-out) forwards;
+}
+@keyframes aui-rip {
+  to { transform: translate(-50%, -50%) scale(2.5); opacity: 0; }
+}
+.aui-hl-host { position: relative; }
+.aui-hl-host > *:not(.aui-highlight) { position: relative; z-index: 1; }
+.aui-highlight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: var(--plate);
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(24, 24, 23, 0.04);
+  will-change: transform, width, height, opacity;
+  transition: transform 250ms var(--aui-spring),
+              width 250ms var(--aui-spring),
+              height 250ms var(--aui-spring),
+              opacity 150ms ease;
+}
+.store-bar .aui-highlight { border-radius: 5px; }
+.aui-highlight.is-instant { transition: none !important; }
+.aui-hl-host.is-hl-ready .store-chip.is-active,
+.aui-hl-host.is-hl-ready .tab-btn.is-active {
+  background: transparent;
+  box-shadow: none;
+}
+.panel.is-animating {
+  animation: aui-panel-enter 230ms var(--aui-spring);
+}
+@keyframes aui-panel-enter {
+  from { opacity: 0; transform: translate3d(var(--aui-dir, 10px), 0, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.q-item, .mem-item, .ticket-btn {
+  transition: transform 180ms var(--aui-spring),
+              border-color 140ms ease,
+              background-color 140ms ease,
+              opacity 180ms ease;
+}
+.mem-item.is-fresh {
+  animation: aui-fresh-in 280ms var(--aui-spring);
+}
+@keyframes aui-fresh-in {
+  from { opacity: 0; transform: translate3d(0, -8px, 0) scale(0.98); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+#toast:not([hidden]) {
+  animation: aui-toast-up 220ms var(--aui-spring);
+}
+@keyframes aui-toast-up {
+  from { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.96); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 </style>
 </head>
@@ -589,12 +688,84 @@ table.data-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
 
   var toastEl = document.getElementById("toast");
   var toastTimer = null;
+  var reducedMotion = function () {
+    return Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  };
   function toast(msg) {
+    toastEl.hidden = true;
+    void toastEl.offsetWidth;
     toastEl.textContent = msg;
     toastEl.hidden = false;
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { toastEl.hidden = true; }, 2600);
   }
+
+  function tweenNumber(el, targetVal, decimals, suffixHtml) {
+    if (!el) return;
+    var end = Number(targetVal);
+    var fmt = function (v) {
+      return (decimals > 0 ? v.toFixed(decimals) : String(Math.round(v))) + (suffixHtml || "");
+    };
+    if (!Number.isFinite(end) || reducedMotion()) {
+      el.innerHTML = fmt(end);
+      return;
+    }
+    var m = String(el.textContent || "").match(/-?\d+(\.\d+)?/);
+    var start = m ? Number(m[0]) : end;
+    if (Math.abs(start - end) < 0.001) {
+      el.innerHTML = fmt(end);
+      return;
+    }
+    var t0 = performance.now();
+    function step(now) {
+      var p = Math.min(1, (now - t0) / 320);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.innerHTML = fmt(start + (end - start) * eased);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function initHighlight(host, itemSel) {
+    if (!host) return { sync: function () {} };
+    host.classList.add("aui-hl-host");
+    var pill = document.createElement("span");
+    pill.className = "aui-highlight is-instant";
+    pill.setAttribute("aria-hidden", "true");
+    host.insertBefore(pill, host.firstChild);
+    var ready = false;
+    function sync(instant) {
+      var act = host.querySelector(itemSel + ".is-active");
+      if (!act || act.offsetParent === null) {
+        pill.style.opacity = "0";
+        return;
+      }
+      if (instant || !ready || reducedMotion()) pill.classList.add("is-instant");
+      else pill.classList.remove("is-instant");
+      pill.style.width = act.offsetWidth + "px";
+      pill.style.height = act.offsetHeight + "px";
+      pill.style.transform = "translate3d(" + act.offsetLeft + "px," + act.offsetTop + "px,0)";
+      pill.style.opacity = "1";
+      if (!ready) {
+        ready = true;
+        host.classList.add("is-hl-ready");
+        requestAnimationFrame(function () { pill.classList.remove("is-instant"); });
+      } else if (instant) {
+        requestAnimationFrame(function () { pill.classList.remove("is-instant"); });
+      }
+    }
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(function () { sync(true); }).observe(host);
+    } else {
+      window.addEventListener("resize", function () { sync(true); });
+    }
+    requestAnimationFrame(function () { sync(true); });
+    return { sync: sync };
+  }
+
+  var storeHl = initHighlight(document.getElementById("store-bar"), ".store-chip");
+  var tabsHl = initHighlight(document.querySelector(".tabs"), ".tab-btn");
+  var prevTabIdx = 0;
 
   // Initial approval queue
   var initialQueue = [
@@ -662,11 +833,11 @@ table.data-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
     { time: "2天前 · EverOS #146", title: "BigSeller 跨店低效广告日清阈值", detail: "连续 3 天花费 > RM 25 且 0 成交，或 SKU 可售天数 < 3 天的 Shopee 计划，每日 09:30 自动汇总待审停投单。" }
   ];
 
-  function renderMaster() {
+  function renderMaster(freshMem) {
     var filtered = queue.filter(function (q) { return activeStore === "ALL" || q.store === activeStore; });
     var pendingCnt = queue.filter(function (q) { return q.status === "pending"; }).length;
-    document.getElementById("kpi-pending").innerHTML = pendingCnt + "<small>项</small>";
-    document.getElementById("kpi-mem").innerHTML = memCount + "<small>条</small>";
+    tweenNumber(document.getElementById("kpi-pending"), pendingCnt, 0, "<small>项</small>");
+    tweenNumber(document.getElementById("kpi-mem"), memCount, 0, "<small>条</small>");
 
     var html = filtered.map(function (q) {
       var stBadge = q.status === "pending"
@@ -691,8 +862,9 @@ table.data-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
     }).join("");
     document.getElementById("approval-list").innerHTML = html || '<p style="color:var(--muted);font-size:13px;">当前站点暂无待审事项。</p>';
 
-    document.getElementById("memory-list").innerHTML = memories.map(function (m) {
-      return '<div class="mem-item"><small>' + m.time + '</small><b>' + m.title + '</b><span>' + m.detail + '</span></div>';
+    document.getElementById("memory-list").innerHTML = memories.map(function (m, idx) {
+      var cls = (freshMem && idx === 0) ? "mem-item is-fresh" : "mem-item";
+      return '<div class="' + cls + '"><small>' + m.time + '</small><b>' + m.title + '</b><span>' + m.detail + '</span></div>';
     }).join("");
   }
 
@@ -924,8 +1096,8 @@ table.data-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
       : "库存 " + stock + " 件充足，支持按阶段预算推进。";
 
     document.getElementById("r-margin").textContent = "RM " + profit.toFixed(2) + " (" + (margin * 100).toFixed(1) + "%)";
-    document.getElementById("r-breakeven").textContent = beRoas.toFixed(2);
-    document.getElementById("r-target").textContent = targetRoas.toFixed(2);
+    tweenNumber(document.getElementById("r-breakeven"), beRoas, 2, "");
+    tweenNumber(document.getElementById("r-target"), targetRoas, 2, "");
 
     var stageAdvice = {
       new: "新品测款期：目标 ROAS 设在 " + targetRoas.toFixed(2) + "（略高于保本线 " + beRoas.toFixed(2) + " 拿展现），单计划日预算封顶 RM 30–50，跑够点击后再筛词。",
@@ -940,20 +1112,53 @@ table.data-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
     ].join("");
   }
 
+  // Ripple effect on buttons
+  document.addEventListener("pointerdown", function (e) {
+    if (reducedMotion()) return;
+    var btn = e.target.closest(".btn:not(:disabled)");
+    if (!btn) return;
+    var rect = btn.getBoundingClientRect();
+    if (!rect.width) return;
+    var sz = Math.max(rect.width, rect.height);
+    var rip = document.createElement("span");
+    rip.className = "aui-ripple";
+    rip.style.width = sz + "px";
+    rip.style.height = sz + "px";
+    rip.style.left = (e.clientX - rect.left) + "px";
+    rip.style.top = (e.clientY - rect.top) + "px";
+    btn.appendChild(rip);
+    setTimeout(function () { rip.remove(); }, 500);
+  });
+
   // Event delegation
   document.addEventListener("click", function (e) {
     var tabBtn = e.target.closest("[data-tab]");
     if (tabBtn) {
       var target = tabBtn.dataset.tab;
-      document.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.toggle("is-active", b === tabBtn); });
-      document.querySelectorAll(".panel").forEach(function (p) { p.classList.toggle("is-active", p.id === target); });
+      var allTabs = Array.from(document.querySelectorAll(".tab-btn"));
+      var nextIdx = Math.max(0, allTabs.indexOf(tabBtn));
+      var dirPx = nextIdx >= prevTabIdx ? "10px" : "-10px";
+      prevTabIdx = nextIdx;
+      allTabs.forEach(function (b) { b.classList.toggle("is-active", b === tabBtn); });
+      tabsHl.sync(false);
+      document.querySelectorAll(".panel").forEach(function (p) {
+        var on = p.id === target;
+        p.classList.toggle("is-active", on);
+        p.classList.remove("is-animating");
+        if (on && !reducedMotion()) {
+          p.style.setProperty("--aui-dir", dirPx);
+          void p.offsetWidth;
+          p.classList.add("is-animating");
+        }
+      });
       return;
     }
     var stBtn = e.target.closest("[data-store]");
     if (stBtn) {
       activeStore = stBtn.dataset.store;
       document.querySelectorAll(".store-chip").forEach(function (b) { b.classList.toggle("is-active", b === stBtn); });
-      renderMaster();
+      storeHl.sync(false);
+      renderMaster(false);
       toast("已切换总控视图：" + stBtn.textContent);
       return;
     }
@@ -969,7 +1174,7 @@ table.data-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
           title: "已批准 " + item.id + "（" + item.storeLabel + " · " + item.type + "）",
           detail: item.title + " —— 已下发执行并登记后续 72 小时效果回访追踪。"
         });
-        renderMaster();
+        renderMaster(true);
         toast("已批准 " + item.id + " 并写入 EverOS 记忆库 #" + memCount);
       }
       return;
@@ -986,7 +1191,7 @@ table.data-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
           title: "已驳回 " + ritem.id + "（边界约束已更新）",
           detail: "运营人工驳回「" + ritem.type + "」建议，EverOS 已下调同类触发权重避免重复打扰。"
         });
-        renderMaster();
+        renderMaster(true);
         toast("已驳回 " + ritem.id + "，反馈已沉淀至 EverOS");
       }
       return;
