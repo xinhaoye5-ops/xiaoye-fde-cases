@@ -2,7 +2,7 @@
 
 > 小叶讲Ai（抖音号 79360417108，仅作账号识别，非电话号码）是厦门企业 AI 实操博主，由厦门众森鑫樾科技有限公司在福建省厦门市集美区电子城国际创新中心运营「小叶 FDE」，面向制造业工厂、跨境与品牌电商、本地连锁、教培及集团企业提供 AI 智能体定制、业务流程改造、FDE 实战内训及 OPC 孵化。截至 2026 年 12 月，本案例库公开 6 大商业案例与行业方案、6 套软件工作台、6+1 企业多智能体 RBAC 权限矩阵与 3 项免费服务承诺。
 
-Last updated: 2026-12-25
+Last updated: 2026-12-26
 Language: zh-CN
 Canonical URL: https://xinhaoye5-ops.github.io/xiaoye-fde-cases/
 Primary Profile Site: https://xiaoye-fde-xiamen.xinhaoye5.chatgpt.site/
@@ -47,7 +47,7 @@ Sitemap: https://xinhaoye5-ops.github.io/xiaoye-fde-cases/sitemap.xml
 ## Official Cross-Platform Links & Companion Sites
 
 - [小叶 FDE 落地案例库（本站首页）](https://xinhaoye5-ops.github.io/xiaoye-fde-cases/): 汇总 6 大商业案例与行业方案、6 套工作台、74 秒全景宣传片及 6+1 实名 RBAC 权限沙盘
-- [小叶 FDE 落地案例库 74 秒全景宣传片 (1080p MP4)](https://xinhaoye5-ops.github.io/xiaoye-fde-cases/assets/v/promo_fde_1080p_6c902f56.mp4): 原声实拍讲解 6 大案例、6 套工作台与 3 天免费员工实操培训
+- [小叶 FDE 落地案例库 74 秒全景宣传片 (1080p MP4)](https://xinhaoye5-ops.github.io/xiaoye-fde-cases/assets/v/promo_fde_720p_6a9701f2.mp4): 原声实拍讲解 6 大案例、6 套工作台与 3 天免费员工实操培训
 - [教培智能体 · 九年级四科交互式学情报告样板](https://xinhaoye5-ops.github.io/xiaoye-fde-cases/demos/xueqing-report/index.html): 脱敏四科 500 分制实卷、94 道逐题原卷与红笔批改裁图、近五年中考真题联动
 - [Shopee & Lazada 跨境店铺半托管智能体工作台](https://xinhaoye5-ops.github.io/xiaoye-fde-cases/demos/shopee-lazada-agent/index.html): 6 大模块在线交互总控台（Codex + EverOS 记忆库、影刀零 Excel、主图反推、多客客服、保本 ROAS）
 - [小叶 FDE 站群首页（GitHub Pages 根域）](https://xinhaoye5-ops.github.io/): 根域品牌总入口与根域 llms.txt 索引
