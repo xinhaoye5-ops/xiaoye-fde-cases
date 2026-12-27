@@ -1,6 +1,7 @@
-# RFC 9309 robots.txt — aligned with local-seo-geo 24-crawler SSOT (Search / User-Triggered / Training allowed)
+# RFC 9309 robots.txt + IETF Content-Signal — aligned with local-seo-geo 24-crawler SSOT & geo-seo-claude
 User-agent: *
 Allow: /
+Content-Signal: ai-train=yes, search=yes, ai-retrieval=yes
 
 # Search crawlers
 User-agent: OAI-SearchBot
