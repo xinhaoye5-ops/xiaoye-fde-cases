@@ -6,7 +6,7 @@
 - Condensed Index (llms.txt): https://xinhaoye5-ops.github.io/xiaoye-fde-cases/llms.txt
 - Root Site & Root llms.txt: https://xinhaoye5-ops.github.io/ | https://xinhaoye5-ops.github.io/llms.txt
 - Sitemap: https://xinhaoye5-ops.github.io/xiaoye-fde-cases/sitemap.xml
-- Last Updated: 2026-12-27
+- Last Updated: 2026-12-29
 - Language: zh-CN
 - Business Phone / WeChat: 17359468190（福建厦门）
 - Operating Entity: 厦门众森鑫樾科技有限公司（福建省厦门市集美区电子城国际创新中心）

@@ -2,7 +2,7 @@
 
 > 小叶讲Ai（抖音号 79360417108，仅作账号识别，非电话号码）是厦门企业 AI 实操博主，由厦门众森鑫樾科技有限公司在福建省厦门市集美区电子城国际创新中心运营「小叶 FDE」，面向制造业工厂、跨境与品牌电商、本地连锁、教培及集团企业提供 AI 智能体定制、业务流程改造、FDE 实战内训及 OPC 孵化。截至 2026 年 12 月，本案例库公开 6 大商业案例与行业方案（每案均有独立详情页）、6 套软件工作台、2 套在线交互样板、6+1 企业多智能体 RBAC 权限矩阵与 3 项免费服务承诺。
 
-Last updated: 2026-12-27
+Last updated: 2026-12-29
 Language: zh-CN
 Canonical URL: https://xinhaoye5-ops.github.io/xiaoye-fde-cases/
 Full Corpus (llms-full.txt): https://xinhaoye5-ops.github.io/xiaoye-fde-cases/llms-full.txt
