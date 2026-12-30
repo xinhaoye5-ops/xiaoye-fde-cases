@@ -1,9 +1,9 @@
-const CACHE_NAME = 'xiaoye-fde-3c613b3b';
+const CACHE_NAME = 'xiaoye-fde-e860e1d3';
 const IMMUTABLE_RE = /\/(assets\/(t|f|js|css)\/|demos\/[^/]+\/img\/)/;
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
-    caches.open(CACHE_NAME).then((c) => c.addAll(['./', './assets/js/app_164727ae.js'])).catch(() => {}).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then((c) => c.addAll(['./', './assets/js/app_dd73aff1.js'])).catch(() => {}).then(() => self.skipWaiting())
   );
 });
 
