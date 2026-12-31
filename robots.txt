@@ -3,7 +3,7 @@ User-agent: *
 Allow: /
 Content-Signal: ai-train=yes, search=yes, ai-retrieval=yes
 
-# Search crawlers
+# Search & search-and-training crawlers (aligned 1:1 with local-seo-geo data/ai-crawlers.json)
 User-agent: OAI-SearchBot
 Allow: /
 User-agent: Claude-SearchBot
@@ -12,15 +12,21 @@ User-agent: PerplexityBot
 Allow: /
 User-agent: Googlebot
 Allow: /
+User-agent: GoogleOther
+Allow: /
 User-agent: Bingbot
 Allow: /
 User-agent: Baiduspider
 Allow: /
 User-agent: Meta-WebIndexer
 Allow: /
+User-agent: Meta-ExternalAgent
+Allow: /
 User-agent: Applebot
 Allow: /
 User-agent: Amzn-SearchBot
+Allow: /
+User-agent: Amazonbot
 Allow: /
 
 # User-triggered fetchers
