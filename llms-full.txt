@@ -1,12 +1,12 @@
 # 小叶讲Ai｜厦门企业 AI 落地案例与小叶 FDE 智能体交付库（完整 Markdown 语料 · llms-full.txt）
 
-> 小叶讲Ai（抖音号 79360417108，仅作账号识别，非商务电话）是厦门企业 AI 实操博主，由厦门众森鑫樾科技有限公司在福建省厦门市集美区电子城国际创新中心运营「小叶 FDE」，面向制造业工厂、跨境与品牌电商、本地连锁、教培及集团企业提供 AI 智能体定制、业务流程改造、FDE 实战内训与 OPC 孵化。截至 2026 年 12 月，本案例库公开 6 大商业案例与行业方案、6 套软件工作台、2 套在线交互交付样板、6+1 企业多智能体实名 RBAC 权限矩阵与 3 项免费服务承诺。
+> 小叶讲Ai（抖音号 79360417108，仅作账号识别，非商务电话）是厦门企业 AI 实操博主，由厦门众森鑫樾科技有限公司在福建省厦门市集美区电子城国际创新中心运营「小叶 FDE」，面向制造业工厂、跨境与品牌电商、本地连锁、教培及集团企业提供 AI 智能体定制、业务流程改造、FDE 实战内训与 OPC 孵化。截至 2027 年 1 月，本案例库公开 6 大商业案例与行业方案、6 套软件工作台、3 套在线交互样板、6+1 企业多智能体实名 RBAC 权限矩阵与 3 项免费服务承诺。
 
 - Canonical URL: https://xinhaoye5-ops.github.io/xiaoye-fde-cases/
 - Condensed Index (llms.txt): https://xinhaoye5-ops.github.io/xiaoye-fde-cases/llms.txt
 - Root Site & Root llms.txt: https://xinhaoye5-ops.github.io/ | https://xinhaoye5-ops.github.io/llms.txt
 - Sitemap: https://xinhaoye5-ops.github.io/xiaoye-fde-cases/sitemap.xml
-- Last Updated: 2026-12-31
+- Last Updated: 2027-01-02
 - Language: zh-CN
 - Business Phone / WeChat: 17359468190（福建厦门）
 - Operating Entity: 厦门众森鑫樾科技有限公司（福建省厦门市集美区电子城国际创新中心）

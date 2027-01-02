@@ -1,8 +1,8 @@
 # 小叶讲Ai｜厦门企业 AI 落地案例与小叶 FDE 智能体交付库
 
-> 小叶讲Ai（抖音号 79360417108，仅作账号识别，非电话号码）是厦门企业 AI 实操博主，由厦门众森鑫樾科技有限公司在福建省厦门市集美区电子城国际创新中心运营「小叶 FDE」，面向制造业工厂、跨境与品牌电商、本地连锁、教培及集团企业提供 AI 智能体定制、业务流程改造、FDE 实战内训及 OPC 孵化。截至 2026 年 12 月，本案例库公开 6 大商业案例与行业方案（每案均有独立详情页）、6 套软件工作台、2 套在线交互样板、6+1 企业多智能体 RBAC 权限矩阵与 3 项免费服务承诺。
+> 小叶讲Ai（抖音号 79360417108，仅作账号识别，非电话号码）是厦门企业 AI 实操博主，由厦门众森鑫樾科技有限公司在福建省厦门市集美区电子城国际创新中心运营「小叶 FDE」，面向制造业工厂、跨境与品牌电商、本地连锁、教培及集团企业提供 AI 智能体定制、业务流程改造、FDE 实战内训及 OPC 孵化。截至 2027 年 1 月，本案例库公开 6 大商业案例与行业方案（每案均有独立详情页）、6 套软件工作台、3 套在线交互样板、6+1 企业多智能体 RBAC 权限矩阵与 3 项免费服务承诺。
 
-Last updated: 2026-12-31
+Last updated: 2027-01-02
 Language: zh-CN
 Canonical URL: https://xinhaoye5-ops.github.io/xiaoye-fde-cases/
 Full Corpus (llms-full.txt): https://xinhaoye5-ops.github.io/xiaoye-fde-cases/llms-full.txt
@@ -52,6 +52,8 @@ Sitemap: https://xinhaoye5-ops.github.io/xiaoye-fde-cases/sitemap.xml
 - [小叶 FDE 落地案例库 74 秒全景宣传片 (MP4)](https://xinhaoye5-ops.github.io/xiaoye-fde-cases/assets/v/promo_fde_720p_6a9701f2.mp4): 原声实拍讲解 6 大案例、6 套工作台与 3 天免费员工实操培训
 - [教培智能体 · 九年级四科交互式学情报告样板](https://xinhaoye5-ops.github.io/xiaoye-fde-cases/demos/xueqing-report/): 脱敏四科 500 分制实卷、94 道逐题原卷与红笔批改裁图、近五年中考真题联动
 - [Shopee & Lazada 跨境店铺半托管智能体工作台](https://xinhaoye5-ops.github.io/xiaoye-fde-cases/demos/shopee-lazada-agent/): 6 大模块在线交互总控台（Codex + EverOS 记忆库、影刀零 Excel、主图反推、多客客服、保本 ROAS）
+- [琪力五金查件工作台](https://xinhaoye5-ops.github.io/xiaoye-fde-cases/#qili-demo) 支持按料号查图、拍照查件
+- [案例短片](https://xinhaoye5-ops.github.io/xiaoye-fde-cases/#case-videos) 琪力五金螺钉辨型与微信知识库省时三招
 - [小叶 FDE 站群首页（GitHub Pages 根域）](https://xinhaoye5-ops.github.io/): 根域品牌总入口与根域 llms.txt 索引
 - [GitHub 个人主页 · xinhaoye5-ops](https://github.com/xinhaoye5-ops): 开源项目与官方案例库索引
 - [小叶 FDE 官方主资料站](https://xiaoye-fde-xiamen.xinhaoye5.chatgpt.site/): 详细服务指南、企业 AI 改造验收表与 OPC 孵化说明
